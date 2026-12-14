@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Bramhand Katha – Character + FX Sheet v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:2400px;background:#140c08;color:#f1e3c6;font-family:Poppins,sans-serif}
+  .wrap{padding:60px 70px 70px}
+  header{display:grid;grid-template-columns:.75fr 1.5fr;gap:40px;align-items:end;padding-bottom:28px;margin-bottom:40px;border-bottom:4px dashed rgba(245,197,66,.4)}
+  h1{font-family:Anton;font-size:96px;line-height:1;color:#F5C542;text-shadow:0 6px 0 #7A1E1E;letter-spacing:2px}
+  h1 small{display:block;font-family:Cinzel;font-size:30px;letter-spacing:6px;color:#f1e3c6;margin-top:12px;text-shadow:none}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pill{border-radius:18px;padding:16px 20px;font-size:19px;line-height:1.45}
+  .pill h3{font-family:Anton;font-size:28px;letter-spacing:1px;margin-bottom:4px}
+  .p1{background:#4a2416;border:3px dashed #F5C542}
+  .p1 h3{color:#F5C542}
+  .p2{background:#1c1a30;border:2px solid #8fd3c7}
+  .p2 h3{color:#8fd3c7;font-family:Cinzel;font-weight:800}
+  .card{background:linear-gradient(160deg,#3a2416,#1a0f0a);border-radius:26px;padding:30px 34px;position:relative;border:2px solid rgba(241,227,198,.10)}
+  .card:after{content:"";position:absolute;inset:11px;border:2px dashed rgba(241,227,198,.16);border-radius:18px;pointer-events:none}
+  .card.fx{background:linear-gradient(160deg,#1f1c30,#0f0d18);border-color:rgba(143,211,199,.25)}
+  .card.fx:after{border:1px solid rgba(143,211,199,.22)}
+  h2{font-family:Anton;font-size:42px;letter-spacing:1.5px;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+  .fx h2{font-family:Cinzel;font-weight:800;color:#e8f4f0}
+  h2 .n{background:#D9381E;color:#fff;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;border:3px dashed #ffd9c9;font-family:Anton}
+  .fx h2 .n{background:#2a6a62;border:3px solid #8fd3c7}
+  .tag{font-family:"JetBrains Mono";font-size:15px;padding:4px 12px;border-radius:20px;margin-left:auto;font-weight:500;letter-spacing:0}
+  .t1{background:#F5C54222;color:#F5C542;border:1px dashed #F5C542}
+  .t2{background:#8fd3c722;color:#8fd3c7;border:1px solid #8fd3c7}
+  .sub{font-size:20px;color:#cdb894;margin-bottom:18px}
+  .fx .sub{color:#b9c9d6}
+  .row{display:grid;gap:34px;margin-bottom:34px}
+  .cells{display:grid;gap:16px}
+  .cell{background:rgba(0,0,0,.32);border-radius:16px;padding:10px 10px 14px;text-align:center}
+  .cell svg{display:block;width:100%;height:auto;border-radius:10px}
+  .cell b{display:block;font-family:Anton;font-size:25px;letter-spacing:1px;color:#F5C542;margin-top:6px}
+  .fx .cell b{font-family:Cinzel;font-weight:800;font-size:22px;color:#8fd3c7}
+  .cell span{display:block;font-size:16px;line-height:1.35;color:#e2d2b2}
+  .cell i{display:block;font-style:normal;font-family:"JetBrains Mono";font-size:13.5px;color:#9fd8c8;margin-top:4px}
+  ul.spec{list-style:none;font-size:19px;line-height:1.5}
+  ul.spec li{padding:6px 0;border-bottom:1px dashed rgba(241,227,198,.15)}
+  ul.spec b{color:#F5C542}
+  .mono{font-family:"JetBrains Mono";color:#9fd8c8;font-size:16px}
+  footer{text-align:center;font-family:Cinzel;font-size:22px;letter-spacing:5px;color:#a89577;margin-top:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs id="defs">
+    <filter id="felt" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.9 0 0 0 .5" result="dk"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0.8 0 0 0 -.48" result="lt"/>
+      <feComposite in="dk" in2="shape" operator="in" result="dkIn"/>
+      <feComposite in="lt" in2="shape" operator="in" result="ltIn"/>
+      <feGaussianBlur in="shape" stdDeviation="5" result="bl"/>
+      <feComposite in="shape" in2="bl" operator="out" result="edgeA"/>
+      <feFlood flood-color="#160a03" flood-opacity=".6"/>
+      <feComposite in2="edgeA" operator="in" result="edge"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dkIn"/><feMergeNode in="ltIn"/><feMergeNode in="edge"/></feMerge>
+    </filter>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#120602" flood-opacity=".55"/></filter>
+    <filter id="cast" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values="0 0 0 0 .04  0 0 0 0 .02  0 0 0 0 .01  0 0 0 .5 0"/><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="sil" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .02  0 0 0 1 0"/></filter>
+    <filter id="blur4"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="haze" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="rim" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feGaussianBlur in="d" stdDeviation="7" result="b"/>
+      <feFlood flood-color="#ffd98a" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .16  0 0 0 0 .10  0 0 0 0 .05  -1.1 0 0 0 .72"/>
+    </filter>
+    <filter id="bgfelt" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.0" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 .9" result="dk"/>
+      <feComposite in="dk" in2="SourceGraphic" operator="in" result="d2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/></feMerge>
+    </filter>
+    <radialGradient id="vig" cx=".5" cy=".46" r=".72"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <h1>BRAMHAND KATHA<small>CHARACTER + FX SHEET · v3 · MIX</small></h1>
+  <div class="split">
+    <div class="pill p1"><h3>DESIGN + CRAFT + BACKGROUND = ALMOST RELEVANT</h3>Handmade <b>felt / kapde ki kathputli</b>: saamne se chehra, gol cute aankhen, <b>dashed stitch</b>, fibre grain, chamakte rang. <b>Background bhi felt</b>: silai wale mandir, baadal, suraj, zameen. Captions bold Hinglish.</div>
+    <div class="pill p2"><h3>ANIMATION + 3D LOOK = MAYA EFFECTS</h3><b>Kathputli joints</b> aur dheemi string-puppet movement. <b>3D gehrai</b>: layers Z-space mein, depth-of-field blur, dolly/parallax camera, haze, volumetric light rays, rim glow, dhool, deewar par chhaaya, shadow-play, fade.</div>
+  </div>
+</header>
+
+<div class="row" style="grid-template-columns:1260px 1fr">
+  <div class="card">
+    <h2><span class="n">1</span>CLOSE-UP ANATOMY · BAL KRISHNA<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Har part ka naam + rule. Peeche Maya jaisa light: glow, haze, vignette.</div>
+    <svg id="portrait" viewBox="0 0 1190 1380" width="1190" height="1380" style="display:block;border-radius:18px"></svg>
+  </div>
+  <div class="card">
+    <h2><span class="n">2</span>CHARACTER TYPES × BHAAV<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Same felt construction, alag skin, veshbhusha aur bhaav. Rim glow + vignette = Maya grade.</div>
+    <div class="cells" style="grid-template-columns:repeat(2,1fr)" id="faces"></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr">
+  <div class="card">
+    <h2><span class="n">3</span>AANKH LIBRARY · EYES<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Sclera cream <span class="mono">#FFF6E6</span> (pure white nahi) · upper lid moti kaali line + wing · iris mein 2 white highlight · lower lash halki. Har 3–5 s mein <b>blink</b> (Maya timing).</div>
+    <div class="cells" style="grid-template-columns:repeat(8,1fr)" id="eyes"></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:1.45fr 1fr">
+  <div class="card">
+    <h2><span class="n">4</span>HOTH · LIPS &amp; LIP-SYNC<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Upper lip dark <span class="mono">#8E1F2C</span> · lower <span class="mono">#C23B44</span> + shine. Lip-sync sirf 3 shapes (BAND · BOLNA · O), Maya jaisa simple.</div>
+    <div class="cells" style="grid-template-columns:repeat(7,1fr)" id="lips"></div>
+  </div>
+  <div class="card">
+    <h2><span class="n">5</span>TILAK · SKIN FELT<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Tilak se character turant pehchana jaye.</div>
+    <div class="cells" style="grid-template-columns:repeat(4,1fr)" id="tilak"></div>
+    <div class="cells" style="grid-template-columns:repeat(6,1fr);margin-top:16px" id="skins"></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card">
+    <h2><span class="n">6</span>MUKUT &amp; KESH<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Gold felt + ratna + moti trim. Silhouette se hi character pehchana jaye.</div>
+    <div class="cells" style="grid-template-columns:repeat(3,1fr)" id="crowns"></div>
+  </div>
+  <div class="card">
+    <h2><span class="n">7</span>AABHUSHAN · JEWELLERY<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Gold <span class="mono">#E8B530</span> felt, har gem par white highlight, moti/beads chhote 3D gole.</div>
+    <div class="cells" style="grid-template-columns:repeat(3,1fr)" id="jewels"></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card">
+    <h2><span class="n">8</span>VASTRA · CLOTHES<span class="tag t1">design: felt</span></h2>
+    <div class="sub">Kapde bhi felt: border par sequin-trim, pleats stitch se, patterns alag felt patches se.</div>
+    <div class="cells" style="grid-template-columns:repeat(3,1fr)" id="cloth"></div>
+  </div>
+  <div class="card fx">
+    <h2><span class="n">9</span>KATHPUTLI RIG<span class="tag t2">animation: maya</span></h2>
+    <div class="sub">Felt body, par Maya jaisi kathputli: har jod par <b>felt button pin-disc</b>, deewar par chhaaya.</div>
+    <div style="display:grid;grid-template-columns:560px 1fr;gap:22px">
+      <svg id="rig" viewBox="0 0 560 920" width="560" height="920" style="display:block;border-radius:16px"></svg>
+      <ul class="spec">
+        <li><b>Pin-disc joints:</b> kandha, kohni, kalai, ghutna — halka felt button + beech mein sone ki pin</li>
+        <li><b>Movement:</b> sirf joints ghoomte hain (±10–25°), ease-in-out, 0.6–1.2 s. Jhatke nahi</li>
+        <li><b>String bob:</b> poori body 4–6 px upar-neeche, 2.5 s loop, jaise dhaage se latki ho</li>
+        <li><b>Sir:</b> baat karte waqt 3–5° jhukaav, kabhi tez nahi</li>
+        <li><b>Layer order:</b> 1 peeche ka haath → 2 pair → 3 dhad → 4 dhoti → 5 kamarbandh → 6 dupatta/mala → 7 sir → 8 mukut → 9 aage ka haath</li>
+        <li><b>Walk:</b> chalna nahi, <b>slide</b> + halka bob (Maya style)</li>
+        <li><b>Cast shadow:</b> deewar par 40–60 px offset, blur 9, 50%</li>
+        <li><b style="color:#ff7b5c">Mat karo:</b> bouncy cartoon animation, fast cuts, morphing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:1fr">
+  <div class="card fx">
+    <h2><span class="n">10</span>3D LOOK + EFFECTS + CAMERA<span class="tag t2">3d + fx: maya</span></h2>
+    <div class="sub">Yahi effects video ko cinematic banate hain. Har shot mein kam se kam 3: <b>haze + glow + dust</b>.</div>
+    <div class="cells" style="grid-template-columns:repeat(7,1fr)" id="fx"></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns:660px 1fr">
+  <div class="card">
+    <h2><span class="n">11</span>SHORT 9:16<span class="tag t1">felt + maya 3d</span></h2>
+    <div class="sub">Felt design, hook text aur bold caption (Almost Relevant). Roshni, haze, depth (Maya).</div>
+    <svg id="short" viewBox="0 0 540 960" width="590" height="1049" style="display:block;border-radius:16px"></svg>
+  </div>
+  <div class="card fx">
+    <h2><span class="n">12</span>LONG VIDEO 16:9 · 3D LAYERS<span class="tag t2">felt bg + maya 3d</span></h2>
+    <div class="sub">Felt kathputliyan aur felt background (Almost Relevant), par camera aur roshni Maya jaisi 3D: door ki layer blur + feeki, beech mein dhundh, light rays, dhool, vignette. Long video mein Cinzel subtitle.</div>
+    <svg id="scene" viewBox="0 0 1560 1040" style="display:block;width:100%;height:auto;border-radius:14px"></svg>
+  </div>
+</div>
+
+<footer>BRAMHAND KATHA · DESIGN, CRAFT, BACKGROUND: FELT · ANIMATION + 3D: KATHPUTLI CINEMA · ब्रह्मांड कथा</footer>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+let UID=0;
+const DEFS=document.getElementById('defs');
+function el(p,t,a={}){const e=document.createElementNS(NS,t);for(const k in a){if(a[k]===undefined||a[k]===null)continue;if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+function cellIn(box){const c=box.appendChild(document.createElement('div'));c.className='cell';return c;}
+function hx(c){c=c.replace('#','');return [0,2,4].map(i=>parseInt(c.substr(i,2),16));}
+function mix(c,t,a){const x=hx(c),y=hx(t);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*a).toString(16).padStart(2,'0')).join('');}
+const LT=(c,a)=>mix(c,'#ffffff',a), DK=(c,a)=>mix(c,'#000000',a);
+function lum(c){const [r,g,b]=hx(c);return (0.299*r+0.587*g+0.114*b)/255;}
+const GC={};
+function grad(c){if(GC[c])return GC[c];const id='g'+(UID++);const g=el(DEFS,'linearGradient',{id,x1:0,y1:0,x2:.25,y2:1});el(g,'stop',{offset:0,'stop-color':LT(c,.16)});el(g,'stop',{offset:.55,'stop-color':c});el(g,'stop',{offset:1,'stop-color':DK(c,.2)});return GC[c]=`url(#${id})`;}
+const E=(cx,cy,rx,ry)=>({t:'ellipse',a:{cx,cy,rx,ry}});
+const C=(cx,cy,r)=>({t:'circle',a:{cx,cy,r}});
+const R=(x,y,width,height,rx=0)=>({t:'rect',a:{x,y,width,height,rx}});
+const D=d=>({t:'path',a:{d}});
+function P(parent,s,fill,o={}){
+  const g=el(parent,'g',{filter:o.sh===false?null:'url(#sh)',transform:o.tf,opacity:o.op});
+  const base=el(g,s.t,{...s.a,fill:o.nograd?fill:grad(fill),filter:o.flat?null:'url(#felt)'});
+  const st=o.st===undefined?(lum(fill)<.55?'#fff1d6':DK(fill,.5)):o.st;
+  if(st){const bb=base.getBBox();const ins=o.inset??Math.min(6,Math.min(bb.width,bb.height)*.13);
+    if(bb.width>2*ins+6&&bb.height>2*ins+6){const sx=(bb.width-2*ins)/bb.width,sy=(bb.height-2*ins)/bb.height,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
+      el(g,s.t,{...s.a,fill:'none',stroke:st,'stroke-width':o.sw||2.2,'stroke-dasharray':o.da||'7 5','stroke-linecap':'round',opacity:o.so??.8,transform:`translate(${cx} ${cy}) scale(${sx} ${sy}) translate(${-cx} ${-cy})`});}}
+  return g;
+}
+function S(p,d,stroke,w,o={}){return el(p,'path',{d,fill:'none',stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',...o});}
+function gem(p,x,y,r,c){const g=el(p,'g',{filter:'url(#sh)'});el(g,'circle',{cx:x,cy:y,r:r*1.38,fill:grad('#E8B530')});el(g,'circle',{cx:x,cy:y,r:r*1.38,fill:'none',stroke:'#7a4a0c','stroke-width':Math.max(1,r*.16)});el(g,'circle',{cx:x,cy:y,r,fill:grad(c)});el(g,'ellipse',{cx:x-r*.33,cy:y-r*.38,rx:r*.36,ry:r*.24,fill:'#fff',opacity:.9});return g;}
+function bead(p,x,y,r,c){const g=el(p,'g',{filter:'url(#sh)'});el(g,'circle',{cx:x,cy:y,r,fill:grad(c)});el(g,'circle',{cx:x-r*.3,cy:y-r*.35,r:r*.32,fill:'#fff',opacity:.75});}
+function beads(p,cx,cy,rx,ry,a0,a1,n,r,cols){for(let i=0;i<n;i++){const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;bead(p,cx+rx*Math.cos(a),cy+ry*Math.sin(a),r,cols[i%cols.length]);}}
+function trim(p,d,w=12,c='#F2C230',dot='#C0392B'){const g=el(p,'g',{filter:'url(#sh)'});el(g,'path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round',filter:'url(#felt)'});el(g,'path',{d,fill:'none',stroke:DK(c,.45),'stroke-width':1.5,'stroke-dasharray':'5 4',opacity:.8});el(g,'path',{d,fill:'none',stroke:dot,'stroke-width':w*.42,'stroke-dasharray':`0 ${w*1.25}`,'stroke-linecap':'round'});return g;}
+function pin(p,x,y,r,skin){P(p,C(x,y,r),LT(skin,.22),{st:DK(skin,.35),inset:r*.25,sw:1.6,da:'4 3'});el(p,'circle',{cx:x,cy:y,r:r*.34,fill:grad('#E8B530'),stroke:'#7a4a0c','stroke-width':1.2});el(p,'circle',{cx:x-r*.1,cy:y-r*.12,r:r*.1,fill:'#fff',opacity:.9});}
+const INK='#1a0c05';
+function sky(sv,w,h,top,bot){const id='sk'+(UID++);const g=el(DEFS,'linearGradient',{id,x1:0,y1:0,x2:0,y2:1});el(g,'stop',{offset:0,'stop-color':top});el(g,'stop',{offset:1,'stop-color':bot});el(sv,'rect',{width:w,height:h,fill:`url(#${id})`,filter:'url(#bgfelt)'});}
+function finish(sv,w,h,dust=true){if(dust)for(let i=0;i<Math.round(w*h/9000);i++){const x=(i*397.3)%w,y=(i*233.7)%h,r=.8+(i%4)*.7;el(sv,'circle',{cx:x,cy:y,r,fill:'#ffe2a8',opacity:.18+(i%5)*.08});}
+  el(sv,'rect',{width:w,height:h,fill:'url(#vig)'});el(sv,'rect',{width:w,height:h,filter:'url(#paper)',opacity:.35});}
+function hazeBand(sv,y,h,w,c='#f0b07a',op=.22){el(sv,'rect',{x:-40,y,width:w+80,height:h,fill:c,opacity:op,filter:'url(#glow)'});}
+
+/* ---------- FEATURES ---------- */
+function eye(p,x,y,type,m,o={}){
+  const g=el(p,'g',{transform:`translate(${x} ${y}) scale(${m?-1:1} 1)`});
+  if(type==='happy'){S(g,'M-20 7 Q0 -13 20 5',INK,5);S(g,'M18 3 l8 -5 M20 6 l9 -1',INK,2.4);return g;}
+  if(type==='serene'){S(g,'M-20 -2 Q0 12 20 -2',INK,5);S(g,'M-9 5 l-2 6 M1 7 l0 7 M11 5 l2 6',INK,2.2);return g;}
+  if(type==='closed3'){S(g,'M0 -16 Q7 0 0 16 Q-7 0 0 -16Z',INK,2.5,{fill:DK(o.skin||'#7FA6C9',.2)});return g;}
+  let shape='M-22 3 Q-4 -16 22 -2 Q4 14 -22 3Z',lid='M-25 4 Q-4 -19 24 -2',wing='M22 -2 l9 -7';
+  if(type==='surprised'){shape='M-19 0 A19 19 0 1 0 19 0 A19 19 0 1 0 -19 0Z';lid='M-21 -6 Q0 -24 21 -6';wing='M19 -8 l7 -6';}
+  if(type==='angry'||type==='slit'){shape='M-22 4 Q0 -6 22 -9 Q8 12 -22 4Z';lid='M-24 5 Q0 -7 24 -10';wing='M22 -10 l9 -4';}
+  if(type==='sad'){shape='M-22 0 Q-2 -14 22 4 Q2 14 -22 0Z';lid='M-24 1 Q-2 -15 24 5';wing='M22 5 l7 3';}
+  const scl=(type==='angry'||type==='slit')?'#F2B632':'#FFF6E6';
+  const cid='c'+(UID++);const cp=el(DEFS,'clipPath',{id:cid});el(cp,'path',{d:shape});
+  if(type==='divine') el(g,'circle',{cx:0,cy:0,r:30,fill:'#FFD36b',opacity:.75,filter:'url(#blur4)'});
+  el(g,'path',{d:shape,fill:scl});
+  const ig=el(g,'g',{'clip-path':`url(#${cid})`});
+  el(ig,'path',{d:'M-30 -20 H30 V-4 Q0 -10 -30 -4Z',fill:'#000',opacity:.12});
+  if(type==='slit'){el(ig,'ellipse',{cx:2,cy:0,rx:3,ry:12,fill:'#120804'});}
+  else{const ir=type==='surprised'?7:(type==='angry'?7.5:10.5);const ic=type==='divine'?'#D9901A':(type==='angry'?'#6a1a08':(o.iris||'#3a2210'));
+    const ix=o.look==='side'?9:(o.look==='sideM'?-5:(type==='surprised'?0:2)),iy=o.look==='up'?-4:1;
+    el(ig,'circle',{cx:ix,cy:iy,r:ir,fill:ic});el(ig,'circle',{cx:ix,cy:iy,r:ir*.5,fill:'#120804'});}
+  el(g,'circle',{cx:type==='surprised'?3:6,cy:-3,r:3.2,fill:'#fff'});
+  el(g,'circle',{cx:-2,cy:5,r:1.4,fill:'#fff',opacity:.9});
+  S(g,lid,INK,5);S(g,wing,INK,3);
+  if(type!=='surprised')S(g,'M-16 8 Q2 13 18 4',INK,1.6,{opacity:.5});
+  if(type==='sad'){el(g,'path',{d:'M10 16 Q4 26 10 30 Q16 26 10 16Z',fill:'#8fd3ff',stroke:'#4aa3d6','stroke-width':1});el(g,'circle',{cx:8.5,cy:25,r:1.6,fill:'#fff'});}
+  return g;
+}
+function brow(p,x,y,type,m,c){const g=el(p,'g',{transform:`translate(${x} ${y}) scale(${m?-1:1} 1)`});
+  const d={calm:'M-24 2 Q0 -10 26 -2',angry:'M-28 9 Q-2 -1 26 -11',sad:'M-24 -9 Q0 -5 24 4',up:'M-24 -6 Q0 -20 26 -8',thick:'M-30 10 Q-2 -4 28 -13'}[type];
+  S(g,d,c,type==='thick'?11:(type==='up'?9:5.5));return g;}
+function mouth(p,x,y,type){const g=el(p,'g',{transform:`translate(${x} ${y})`});const lip='#C23B44',lipD='#8E1F2C',dark='#3a0a10';
+  const hl=(cx,cy)=>el(g,'ellipse',{cx,cy,rx:5,ry:2,fill:'#fff',opacity:.38});
+  switch(type){
+  case'smile':el(g,'path',{d:'M-20 -3 Q0 4 20 -3 Q12 14 0 15 Q-12 14 -20 -3Z',fill:grad(lip)});S(g,'M-20 -3 Q0 6 20 -3',lipD,2.4);S(g,'M-23 -6 q-2 3 0 5 M23 -6 q2 3 0 5',lipD,2);hl(-3,8);break;
+  case'calm':el(g,'path',{d:'M-14 0 Q-7 -6 0 -2 Q7 -6 14 0 Q0 3 -14 0Z',fill:lipD});el(g,'path',{d:'M-14 0 Q0 3 14 0 Q0 11 -14 0Z',fill:grad(lip)});hl(-2,5);break;
+  case'speak':el(g,'ellipse',{cx:0,cy:3,rx:14,ry:9,fill:dark});el(g,'path',{d:'M-11 -2 H11 V2 H-11Z',fill:'#fff6e6'});el(g,'ellipse',{cx:0,cy:9,rx:8,ry:4,fill:'#e8707a'});el(g,'ellipse',{cx:0,cy:3,rx:14,ry:9,fill:'none',stroke:lip,'stroke-width':4});break;
+  case'laugh':el(g,'path',{d:'M-24 -4 Q0 2 24 -4 Q20 22 0 24 Q-20 22 -24 -4Z',fill:dark});el(g,'path',{d:'M-20 -2 Q0 3 20 -2 L18 4 Q0 8 -18 4Z',fill:'#fff6e6'});el(g,'ellipse',{cx:0,cy:17,rx:10,ry:5.5,fill:'#e8707a'});S(g,'M-24 -4 Q0 2 24 -4 Q20 22 0 24 Q-20 22 -24 -4Z',lip,3.5);break;
+  case'O':el(g,'ellipse',{cx:0,cy:4,rx:9,ry:12,fill:dark});el(g,'ellipse',{cx:0,cy:4,rx:9,ry:12,fill:'none',stroke:lip,'stroke-width':4.5});hl(-3,13);break;
+  case'snarl':el(g,'path',{d:'M-28 -6 Q0 -12 28 -6 Q24 14 0 14 Q-24 14 -28 -6Z',fill:dark});el(g,'path',{d:'M-20 -8 L-12 -8 L-16 7Z M12 -8 L20 -8 L16 7Z',fill:'#fff6e6'});el(g,'path',{d:'M-8 13 L-2 13 L-5 4Z M2 13 L8 13 L5 4Z',fill:'#fff6e6'});S(g,'M-28 -6 Q0 -12 28 -6 Q24 14 0 14 Q-24 14 -28 -6Z','#5a0f1a',3);break;
+  case'sad':el(g,'path',{d:'M-15 5 Q0 -6 15 5 Q0 1 -15 5Z',fill:lipD});el(g,'path',{d:'M-15 5 Q0 1 15 5 Q0 12 -15 5Z',fill:grad(lip)});hl(-2,7);break;
+  }return g;}
+function nose(p,skin,x=0,y=24){S(p,`M${x-3} ${y-4} Q${x-7} ${y+10} ${x} ${y+14} Q${x+6} ${y+16} ${x+8} ${y+11}`,DK(skin,.32),3);}
+function tilak(p,type){
+  if(type==='vaishnav'){S(p,'M-9 -80 L-7 -52 Q0 -45 7 -52 L9 -80','#FFF1C9',4.5);S(p,'M0 -76 L0 -54','#D9381E',3.5);}
+  if(type==='shaiva'){for(const y of[-74,-65,-56])S(p,`M-36 ${y} Q0 ${y-5} 36 ${y}`,'#F4EEE2',4);el(p,'circle',{cx:0,cy:-65,r:4.5,fill:'#D9381E'});}
+  if(type==='bindi'){el(p,'circle',{cx:0,cy:-50,r:6.5,fill:'#C8102E'});el(p,'circle',{cx:-1.8,cy:-52,r:1.8,fill:'#fff',opacity:.7});S(p,'M0 -110 L0 -84','#D9381E',4);}
+  if(type==='raja'){S(p,'M0 -78 L0 -50','#D9381E',5);el(p,'circle',{cx:0,cy:-46,r:3.5,fill:'#F5C542'});}
+  if(type==='chandan'){S(p,'M-30 -66 Q0 -72 30 -66','#F2C96B',5);el(p,'circle',{cx:0,cy:-55,r:5,fill:'#D9381E'});}
+  if(type==='asura'){S(p,'M-6 -82 L0 -50 L6 -82','#B0122a',4);}
+}
+function kundal(p,x,y,s=1){const g=el(p,'g',{transform:`translate(${x} ${y}) scale(${s})`});P(g,C(0,0,13),'#E8B530',{st:'#7a4a0c',inset:3,sw:1.5,da:'4 3'});gem(g,0,0,4.5,'#C8102E');S(g,'M0 13 L0 22','#E8B530',2.5);bead(g,0,26,4.5,'#FFF6E6');return g;}
+function jhumka(p,x,y){const g=el(p,'g',{transform:`translate(${x} ${y})`});gem(g,0,-6,4,'#1E8C82');P(g,D('M-12 14 Q-12 -2 0 -2 Q12 -2 12 14Z'),'#E8B530',{st:'#7a4a0c',inset:2,sw:1.3,da:'3 3'});for(let i=-9;i<=9;i+=4.5)bead(g,i,17,2.6,'#FFF6E6');}
+
+/* ---------- HAIR / CROWNS ---------- */
+function mukutKrishna(g){
+  P(g,D('M-64 -96 Q-58 -170 0 -186 Q58 -170 64 -96 Q0 -114 -64 -96Z'),'#E8B530',{st:'#8a5a12'});
+  P(g,D('M-44 -112 Q-38 -156 0 -168 Q38 -156 44 -112 Q0 -124 -44 -112Z'),'#D9381E',{st:'#ffd6a0'});
+  P(g,D('M-92 -64 Q0 -98 92 -64 L94 -88 Q0 -124 -94 -88Z'),'#E8B530',{st:'#8a5a12'});
+  trim(g,'M-90 -70 Q0 -104 90 -70',7,'#F7D15C','#B8312F');
+  gem(g,0,-108,9,'#C8102E');gem(g,-54,-96,6,'#1E8C82');gem(g,54,-96,6,'#1E8C82');gem(g,0,-150,7,'#1E8C82');
+  beads(g,0,-60,92,36,200,340,13,3.6,['#FFF6E6']);
+  const f=el(g,'g',{transform:'translate(46 -168) rotate(24)'});
+  S(f,'M0 40 Q2 0 0 -70','#8a6a2a',3);
+  P(f,E(0,-48,24,48),'#2f8f5b',{st:'#bff0c9'});P(f,E(0,-56,17,34),'#1E8C82',{st:false});
+  P(f,E(0,-62,12,17),'#E8B530',{st:false});P(f,E(0,-63,8,11),'#2245b0',{st:false});el(f,'ellipse',{cx:0,cy:-64,rx:3.5,ry:5,fill:'#0d1b52'});
+}
+function hairKrishnaBack(g,c){P(g,E(0,-10,106,118),c);for(const s of[-1,1])for(const [y,r] of [[40,20],[72,18],[100,15]])P(g,C(s*(98-y*.12),y,r),c,{st:false});}
+function hairKrishnaFront(g,c){P(g,D('M-96 -6 Q-100 -112 0 -116 Q100 -112 96 -6 Q86 -56 42 -66 Q0 -50 -42 -66 Q-86 -56 -96 -6Z'),c);for(const x of[-30,0,30])P(g,C(x,-70+Math.abs(x)*.12,13),c,{st:false});}
+function jataShiva(g){const c='#3a2616';
+  P(g,E(0,-128,54,40),c);P(g,E(0,-172,42,34),c);P(g,E(0,-206,28,24),c);
+  beads(g,0,-118,54,14,0,180,13,4.6,['#6b3a1e','#8a4a22']);
+  P(g,D('M-58 -178 Q-74 -150 -52 -128 Q-58 -150 -40 -168Z'),'#F4EEDC',{st:'#a89a7a',inset:2});
+  const sn=el(g,'g',{});S(sn,'M40 -150 Q70 -170 56 -196 Q48 -214 30 -206','#2f8f5b',9);el(sn,'circle',{cx:30,cy:-206,r:7,fill:'#2f8f5b'});el(sn,'circle',{cx:28,cy:-208,r:1.6,fill:'#F5C542'});
+  P(g,D('M-96 -10 Q-100 -108 0 -110 Q100 -108 96 -10 Q84 -64 0 -78 Q-84 -64 -96 -10Z'),c);
+}
+function jataShivaBack(g){P(g,D('M-104 -20 Q-110 -110 0 -116 Q110 -110 104 -20 L120 160 L-120 160Z'),'#3a2616');}
+function hairDeviBack(g){P(g,E(0,-12,104,114),'#1f1712');}
+function hairDeviFront(g){P(g,D('M-96 -4 Q-96 -112 0 -112 Q96 -112 96 -4 Q82 -78 5 -86 L0 -74 L-5 -86 Q-82 -78 -96 -4Z'),'#1f1712');
+  P(g,D('M-124 70 Q-132 -156 0 -158 Q132 -156 124 70 L104 70 Q108 -126 0 -128 Q-108 -126 -104 70Z'),'#B8312F',{st:'#ffd6a0'});
+  trim(g,'M-110 66 Q-114 -132 0 -134 Q114 -132 110 66',9,'#F2C230','#1E8C82');
+  S(g,'M0 -110 L0 -84','#D9381E',4);gem(g,0,-80,5,'#C8102E');}
+function hornsAsura(g){for(const s of[-1,1])P(g,D(`M${s*58} -82 Q${s*120} -110 ${s*112} -190 Q${s*96} -130 ${s*40} -104Z`),'#E9DFC8',{st:'#8a7a5a',inset:3});
+  P(g,D('M-98 -8 Q-104 -96 -70 -106 L-60 -132 L-40 -108 L-20 -140 L0 -110 L20 -140 L40 -108 L60 -132 L70 -106 Q104 -96 98 -8 Q86 -60 0 -72 Q-86 -60 -98 -8Z'),'#1a1020');
+  P(g,D('M-80 -86 L80 -86 L72 -64 Q0 -76 -72 -64Z'),'#3b2a4a',{st:'#c7b2dc'});gem(g,0,-76,6,'#C8102E');gem(g,-40,-74,4,'#C8102E');gem(g,40,-74,4,'#C8102E');}
+function hairAsuraBack(g){P(g,D('M-110 -20 L-130 60 L-100 40 L-118 120 L-80 80 L-60 140 L0 100 L60 140 L80 80 L118 120 L100 40 L130 60 L110 -20 Q100 -120 0 -124 Q-100 -120 -110 -20Z'),'#1a1020');}
+function rishiBun(g){P(g,E(0,-128,42,34),'#EDE6D8');beads(g,0,-110,44,10,0,180,11,4.2,['#6b3a1e']);P(g,D('M-96 -6 Q-98 -110 0 -112 Q98 -110 96 -6 Q80 -84 0 -88 Q-80 -84 -96 -6Z'),'#EDE6D8',{st:'#a89a7a'});}
+function rishiBeard(g){P(g,D('M-86 12 Q-104 120 -46 176 Q0 206 46 176 Q104 120 86 12 Q66 66 0 62 Q-66 66 -86 12Z'),'#F1EBDD',{st:'#a89a7a'});
+  for(const s of[-1,1])P(g,D(`M0 44 Q${s*30} 30 ${s*48} 50 Q${s*56} 60 ${s*44} 62 Q${s*30} 46 0 52Z`),'#F7F2E8',{st:false});}
+function mukutRaja(g){
+  P(g,D('M-84 -66 L84 -66 L74 -110 L54 -110 L44 -156 L24 -156 L14 -200 L0 -228 L-14 -200 L-24 -156 L-44 -156 L-54 -110 L-74 -110Z'),'#E8B530',{st:'#8a5a12'});
+  trim(g,'M-84 -70 L84 -70',8,'#F7D15C','#B8312F');trim(g,'M-62 -112 L62 -112',6,'#F7D15C','#1E8C82');
+  gem(g,0,-134,10,'#C8102E');gem(g,-38,-92,6,'#1E8C82');gem(g,38,-92,6,'#1E8C82');gem(g,0,-180,6,'#1E8C82');gem(g,0,-90,6,'#C8102E');
+  P(g,D('M-96 -6 Q-98 -66 -84 -66 L84 -66 Q98 -66 96 -6 Q80 -44 0 -48 Q-80 -44 -96 -6Z'),'#1c120c');}
+function hairRajaBack(g){P(g,D('M-104 -30 Q-104 -80 0 -84 Q104 -80 104 -30 L112 110 Q60 90 0 96 Q-60 90 -112 110Z'),'#1c120c');}
+
+/* ---------- HEAD ---------- */
+function head(p,x,y,s,o){
+  const g=el(p,'g',{transform:`translate(${x} ${y}) scale(${s})`});
+  const skin=o.skin;
+  if(o.back)o.back(g);
+  if(o.neck!==false)P(g,R(-28,70,56,80,12),DK(skin,.14));
+  for(const sx of[-1,1]){P(g,E(sx*94,8,16,24),skin,{st:false});S(g,`M${sx*91} -3 Q${sx*101} 8 ${sx*91} 19`,DK(skin,.3),3);}
+  P(g,E(0,0,o.rx||94,o.ry||108),skin);
+  for(const sx of[-1,1])el(g,'ellipse',{cx:sx*54,cy:36,rx:19,ry:10,fill:'#ff6a7e',opacity:o.blush??.3,filter:'url(#blur4)'});
+  if(o.front)o.front(g);
+  if(o.tilak)tilak(g,o.tilak);
+  if(o.lines)for(const yy of[-40,-32])S(g,`M-26 ${yy-6} Q0 ${yy-12} 26 ${yy-6}`,DK(skin,.25),2);
+  eye(g,40,2,o.eyes,false,{skin,look:o.look});eye(g,-40,2,o.eyes,true,{skin,look:o.look==='side'?'sideM':o.look});
+  brow(g,40,-30,o.brows||'calm',false,o.browC||INK);brow(g,-40,-30,o.brows||'calm',true,o.browC||INK);
+  if(o.third)eye(g,0,-34,'closed3',false,{skin});
+  nose(g,skin);
+  if(o.beard)o.beard(g);
+  if(o.stache)o.stache(g);
+  mouth(g,0,o.mouthY||60,o.mouth||'smile');
+  if(o.nath){el(g,'circle',{cx:14,cy:36,r:9,fill:'none',stroke:'#E8B530','stroke-width':2.6});bead(g,18,44,2.6,'#FFF6E6');S(g,'M22 36 Q60 10 90 -20','#E8B530',1.2,{opacity:.8});}
+  if(o.ear==='kundal'){kundal(g,96,34);kundal(g,-96,34);}
+  if(o.ear==='jhumka'){jhumka(g,96,36);jhumka(g,-96,36);}
+  if(o.ear==='rudraksha'){for(const sx of[-1,1]){el(g,'circle',{cx:sx*96,cy:34,r:9,fill:'none',stroke:'#6b3a1e','stroke-width':4});bead(g,sx*96,44,5,'#6b3a1e');}}
+  if(o.crown)o.crown(g);
+  return g;
+}
+const CH={
+ krishna:{skin:'#4D7FDB',eyes:'open',mouth:'smile',tilak:'vaishnav',ear:'kundal',back:g=>hairKrishnaBack(g,'#1d1f3a'),front:g=>hairKrishnaFront(g,'#1d1f3a'),crown:mukutKrishna},
+ shiva:{skin:'#86A9C8',eyes:'serene',mouth:'calm',tilak:'shaiva',third:true,ear:'rudraksha',back:jataShivaBack,front:jataShiva},
+ devi:{skin:'#B97B4C',eyes:'happy',mouth:'smile',tilak:'bindi',ear:'jhumka',nath:true,back:hairDeviBack,front:hairDeviFront},
+ asura:{skin:'#7A4A9A',eyes:'angry',brows:'thick',mouth:'snarl',mouthY:64,tilak:'asura',blush:0,back:hairAsuraBack,front:hornsAsura,
+   stache:g=>{for(const s of[-1,1])P(g,D(`M0 44 Q${s*26} 34 ${s*46} 46 Q${s*58} 54 ${s*54} 40 Q${s*62} 62 ${s*40} 58 Q${s*20} 50 0 52Z`),'#1a1020',{st:false});}},
+ rishi:{skin:'#E2B88A',eyes:'surprised',brows:'up',browC:'#F4EEE2',mouth:'O',mouthY:66,tilak:'chandan',lines:true,blush:.15,front:rishiBun,beard:rishiBeard},
+ raja:{skin:'#A86F45',eyes:'sad',brows:'sad',mouth:'sad',tilak:'raja',ear:'kundal',back:hairRajaBack,crown:mukutRaja,
+   stache:g=>{S(g,'M-24 50 Q-10 42 0 48 Q10 42 24 50','#1c120c',5);}},
+};
+
+/* ---------- FULL FELT PUPPET (Maya-style joints) ---------- */
+function fig(g,o){
+  const skin=o.skin, cloth=o.cloth||'#E9B92E', dsk=DK(skin,.1);
+  const ba=el(g,'g',{transform:`rotate(${o.backA??14} -70 -250)`});P(ba,R(-88,-262,36,124,18),dsk);
+  const bf=el(ba,'g',{transform:`rotate(${o.backF??-10} -70 -146)`});P(bf,R(-86,-150,32,112,16),dsk);for(let i=0;i<3;i++)P(bf,R(-88,-66+i*9,36,8,4),i%2?'#F2C230':'#C8102E',{st:false});P(bf,E(-70,-28,20,24),dsk);
+  pin(bf,-70,-146,13,dsk);pin(ba,-70,-250,15,dsk);
+  P(g,R(-52,170,40,110,18),dsk);P(g,R(12,170,40,110,18),skin);
+  P(g,E(-34,284,30,13),DK(skin,.12));P(g,E(34,284,30,13),skin);
+  for(const x of[-32,32])beads(g,x,262,20,5,0,180,7,3.2,['#F5C542']);
+  P(g,R(-20,-300,40,50,10),DK(skin,.14));
+  P(g,D('M-74 -262 Q0 -282 74 -262 L60 -40 Q0 -28 -60 -40Z'),o.top||skin);
+  P(g,D('M-66 -52 L66 -52 L88 200 L14 200 L0 84 L-14 200 L-88 200Z'),cloth,{st:DK(cloth,.5)});
+  for(const x of[-6,6])S(g,`M${x} -40 L${x*2} 70`,DK(cloth,.35),2.2,{'stroke-dasharray':'6 5'});
+  trim(g,'M-84 192 L-16 192',10,'#D9381E','#F7D15C');trim(g,'M16 192 L84 192',10,'#D9381E','#F7D15C');
+  P(g,R(-68,-66,136,26,8),'#B8312F',{st:'#ffd6a0'});gem(g,0,-53,7,'#1E8C82');
+  pin(g,-32,176,12,dsk);pin(g,32,176,12,skin);
+  if(o.sash!==false){P(g,D('M-72 -258 L-42 -266 L68 -64 L40 -56Z'),o.sash||'#7A1E1E',{st:'#ffd6a0'});}
+  beads(g,0,-262,58,70,20,160,13,5,['#C8102E','#F5C542','#FFF6E6']);
+  head(g,0,o.hy??-366,o.hs??.6,o.head);
+  const fa=el(g,'g',{transform:`rotate(${o.frontA??-34} 70 -250)`});P(fa,R(52,-262,36,120,18),skin);P(fa,R(50,-200,40,18,6),'#E8B530',{st:false});
+  const fo=el(fa,'g',{transform:`rotate(${o.frontF??-150} 70 -146)`});P(fo,R(54,-150,32,110,16),skin);
+  for(let i=0;i<3;i++)P(fo,R(52,-66+i*9,36,8,4),i%2?'#F2C230':'#C8102E',{st:false});
+  P(fo,E(70,-30,22,27),skin);
+  pin(fo,70,-146,13,skin);pin(fa,70,-250,15,skin);
+}
+
+/* ---------- 1. PORTRAIT ---------- */
+(function(){
+ const sv=document.getElementById('portrait');const W=1190,H=1380;
+ sky(sv,W,H,'#2a2046','#a8502e');
+ const cx=595,cy=690,s=2.75;
+ el(sv,'circle',{cx,cy:cy-60,r:470,fill:'#F2C96B',opacity:.35,filter:'url(#glow)'});
+ for(let i=0;i<7;i++)el(sv,'path',{d:`M${cx-60+i*20} 0 L${cx-260+i*90} ${H} L${cx-200+i*90} ${H} L${cx-40+i*20} 0Z`,fill:'url(#ray)',opacity:.18});
+ const h=el(sv,'g',{});
+ for(let i=0;i<20;i++){P(h,D(`M${cx-26} ${cy-430} L${cx} ${cy-510} L${cx+26} ${cy-430}Z`),i%2?'#F2A23A':'#E07A1F',{tf:`rotate(${i*18} ${cx} ${cy-60})`,st:'#ffe2b0',inset:3});}
+ P(h,C(cx,cy-60,440),'#E8A02A',{st:'#fff0c8'});P(h,C(cx,cy-60,390),'#F1C65A',{st:'#8a5a12'});P(h,C(cx,cy-60,330),'#F6DFA0',{st:'#b08a3a'});
+ hazeBand(sv,1040,300,W,'#f0a070',.3);
+ const b=el(sv,'g',{transform:`translate(${cx} ${cy}) scale(${s})`,filter:'url(#rim)'});
+ P(b,D('M-240 260 Q-236 160 -70 130 L70 130 Q236 160 240 260Z'),'#4D7FDB');
+ P(b,D('M-236 200 Q-200 150 -120 140 L40 260 L-70 260Z'),'#E9B92E',{st:'#8a5a12'});
+ trim(b,'M-120 142 L36 258',10,'#D9381E','#F7D15C');
+ P(b,D('M150 150 Q210 170 236 230 L200 260 Q180 200 130 170Z'),'#E9B92E',{st:'#8a5a12'});
+ beads(b,0,118,118,90,25,155,17,7,['#C8102E','#F5C542','#1E8C82','#FFF6E6']);
+ P(b,D('M-70 132 Q0 200 70 132 L64 150 Q0 222 -64 150Z'),'#E8B530',{st:'#8a5a12',inset:3});gem(b,0,184,9,'#C8102E');
+ pin(b,-172,190,22,'#4D7FDB');pin(b,172,190,22,'#4D7FDB');
+ head(b,0,0,1,{...CH.krishna});
+ finish(sv,W,H);
+ const L=(lx,ly,tx,ty,title,txt,align)=>{const X=cx+lx*s,Y=cy+ly*s;const g=el(sv,'g',{});
+   S(g,`M${X} ${Y} L${tx+(align==='end'?14:-14)} ${ty}`,'#fff6e0',2,{opacity:.9});el(g,'circle',{cx:X,cy:Y,r:7,fill:'#fff6e0',stroke:'#D9381E','stroke-width':3});
+   const w=320,bx=align==='end'?tx-w:tx;el(g,'rect',{x:bx,y:ty-34,width:w,height:76,rx:12,fill:'#140a06',opacity:.88,stroke:'#F5C54266','stroke-width':2,'stroke-dasharray':'6 5'});
+   el(g,'text',{x:bx+16,y:ty-6,'font-family':'Anton','font-size':25,fill:'#F5C542','letter-spacing':1,text:title});
+   el(g,'text',{x:bx+16,y:ty+24,'font-family':'Poppins','font-size':16,fill:'#f1e3c6',text:txt});};
+ L(-30,-178,350,40,'1 · MUKUT','gold felt, 3 tier, ratna + moti trim','end');
+ L(58,-218,850,40,'2 · MOR PANKH','green→teal→gold→blue eye','start');
+ L(0,-66,350,150,'3 · TILAK (VAISHNAV)','cream U + laal beech line','end');
+ L(-40,-30,350,260,'4 · BHAUH','patli kaali arc, 5.5 px','end');
+ L(-40,2,350,370,'5 · AANKH','cream almond, iris + 2 highlight','end');
+ L(-7,32,350,480,'6 · NAAK','sirf ek soft curve, skin −32%','end');
+ L(0,64,350,590,'7 · HOTH','dark upper + red lower + shine','end');
+ L(-54,36,350,700,'8 · GAAL (BLUSH)','pink blur, 30% opacity','end');
+ L(96,40,850,370,'9 · MAKARA KUNDAL','gold ring + gem + moti drop','start');
+ L(70,-40,850,150,'10 · KESH','navy felt, gol curls alag piece','start');
+ L(-70,150,350,900,'11 · VAIJAYANTI MALA','4 rang ke 3D beads','end');
+ L(-120,180,350,1010,'12 · PITAMBAR UTTARIYA','peela felt + laal sequin trim','end');
+ L(172,190,850,1010,'13 · PIN-DISC JOINT','felt button + sone ki pin (Maya)','start');
+ L(0,184,850,900,'14 · KANTHA HAAR','gold crescent + bada ruby','start');
+ L(90,-6,850,260,'15 · STITCH + GRAIN','dashed stitch, fibre, edge shade','start');
+ L(40,2,850,480,'16 · RIM GLOW (FX)','warm kinaara, peeche se roshni','start');
+})();
+
+/* ---------- 2. FACES ---------- */
+(function(){
+ const box=document.getElementById('faces');
+ const BG={krishna:['#2c2446','#a0563a'],shiva:['#1c2440','#5a5a7a'],devi:['#3a2230','#9a4a3a'],asura:['#2a1022','#7a2a1a'],rishi:['#2e2a1c','#8a6a3a'],raja:['#2a1a22','#7a4a2a']};
+ const list=[['krishna','BAL KRISHNA · MUSKAAN','open eyes, smile, mor pankh','eyes:open · mouth:smile'],
+  ['shiva','MAHADEV · DHYAAN','band aankh, tripundra, jata + chandra + naag','eyes:serene · mouth:calm'],
+  ['devi','MAA / DEVI · MAMTA','bindi, nath, jhumka, saree palla','eyes:happy · mouth:smile'],
+  ['asura','ASURA · KRODH','amber aankh, moti bhauh, daant, seeng','eyes:angry · mouth:snarl'],
+  ['rishi','RISHI · ASCHARYA','gol aankh, safed daadhi, rudraksha jata','eyes:surprised · mouth:O'],
+  ['raja','RAJA / BHAKT · DUKH','jhuki bhauh, aansu, raja mukut','eyes:sad · mouth:sad']];
+ for(const [k,t,d,c] of list){const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 470 470'});
+   sky(sv,470,470,BG[k][0],BG[k][1]);el(sv,'circle',{cx:235,cy:200,r:170,fill:'#F2C96B',opacity:.3,filter:'url(#glow)'});
+   const g=head(sv,235,262,k==='shiva'?.92:1.0,{...CH[k]});g.setAttribute('filter','url(#rim)');
+   finish(sv,470,470);
+   cell.insertAdjacentHTML('beforeend',`<b>${t}</b><span>${d}</span><i>${c}</i>`);}
+})();
+
+/* ---------- 3. EYES ---------- */
+(function(){
+ const box=document.getElementById('eyes');
+ const L=[['open','SHAANT','normal baat-cheet','iris #3A2210'],['happy','KHUSHI','∩ arc + lashes','line 5px'],['serene','DHYAAN','∪ arc + 3 lashes','neend / bhakti'],
+ ['surprised','ASCHARYA','gol sclera, chhoti iris','shock moment'],['angry','KRODH','amber sclera, tirchhi lid','asura / yudh'],['sad','DUKH','jhuki lid + aansu','emotional beat'],
+ ['divine','DIVYA','gold iris + glow','dev darshan'],['slit','RAAKSHAS','slit pupil','naag / maya']];
+ for(const [t,n,d,c] of L){const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 260 170'});
+   P(sv,R(10,10,240,150,30),t==='angry'||t==='slit'?'#7A4A9A':'#B97B4C',{st:'#fff1d6'});
+   const g=el(sv,'g',{transform:'translate(130 92) scale(2.6)'});eye(g,0,0,t,false,{});brow(g,0,-26,{angry:'angry',slit:'thick',sad:'sad',surprised:'up'}[t]||'calm',false,INK);
+   cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span><i>${c}</i>`);}
+})();
+
+/* ---------- 4. LIPS ---------- */
+(function(){
+ const box=document.getElementById('lips');
+ const L=[['calm','BAND','lip-sync: M B P'],['speak','BOLNA','lip-sync: A E'],['O','O','lip-sync: O U'],['smile','MUSKAAN','smile crescent'],['laugh','HANSI','daant + jeebh'],['sad','DUKH','corners neeche'],['snarl','KRODH','fangs (asura)']];
+ for(const [t,n,d] of L){const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 200 150'});
+   P(sv,R(8,8,184,134,26),t==='snarl'?'#7A4A9A':'#B97B4C',{st:'#fff1d6'});
+   const g=el(sv,'g',{transform:'translate(100 72) scale(2.7)'});mouth(g,0,0,t);
+   cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span>`);}
+})();
+
+/* ---------- 5. TILAK + SKIN ---------- */
+(function(){
+ const box=document.getElementById('tilak');
+ const L=[['vaishnav','VAISHNAV','Krishna, Ram, Vishnu'],['shaiva','TRIPUNDRA','Mahadev, shaiv rishi'],['bindi','BINDI + SINDOOR','Devi, Maa'],['raja','RAJ TILAK','Raja, yoddha']];
+ for(const [t,n,d] of L){const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 200 170'});
+   P(sv,R(8,8,184,154,26),t==='shaiva'?'#86A9C8':(t==='vaishnav'?'#4D7FDB':'#B97B4C'),{st:'#fff1d6'});
+   const g=el(sv,'g',{transform:'translate(100 250) scale(2.2)'});tilak(g,t);if(t==='shaiva')eye(g,0,-38,'closed3',false,{skin:'#86A9C8'});
+   cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span>`);}
+ const sb=document.getElementById('skins');
+ const SK=[['#4D7FDB','KRISHNA/RAM'],['#86A9C8','MAHADEV'],['#B97B4C','MANUSHYA'],['#E2B88A','RISHI'],['#7A4A9A','ASURA'],['#2E8C6E','NAAG']];
+ for(const [c,n] of SK){const cell=cellIn(sb);const sv=el(cell,'svg',{viewBox:'0 0 120 90'});P(sv,R(6,6,108,78,18),c);cell.insertAdjacentHTML('beforeend',`<span style="font-weight:600;font-size:14px">${n}</span><i>${c}</i>`);}
+})();
+
+/* ---------- 6. CROWNS ---------- */
+(function(){
+ const box=document.getElementById('crowns');
+ const L=[['krishna','KRISHNA MUKUT','mor pankh + laal crest',g=>{hairKrishnaFront(g,'#1d1f3a');mukutKrishna(g);}],
+  ['raja','RAJA MUKUT','3-4 tier, seedha shikhar',g=>mukutRaja(g)],
+  ['shiva','JATA + CHANDRA','rudraksha band, naag, chaand',g=>jataShiva(g)],
+  ['rishi','RISHI JATA','safed bun + rudraksha',g=>rishiBun(g)],
+  ['devi','PALLA + MAANG TIKKA','border trim + tikka',g=>hairDeviFront(g)],
+  ['asura','ASURA TAAJ','kaala taaj + seeng',g=>hornsAsura(g)]];
+ for(const [k,n,d,f] of L){const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 340 300'});
+   el(sv,'rect',{width:340,height:300,rx:12,fill:'#24140c',filter:'url(#bgfelt)'});
+   const big=k==='raja'||k==='shiva';
+   const g=el(sv,'g',{transform:`translate(170 ${big?285:262}) scale(${big?1.0:1.1})`});
+   el(g,'ellipse',{cx:0,cy:0,rx:94,ry:108,fill:CH[k].skin,opacity:.35});f(g);
+   cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span>`);}
+})();
+
+/* ---------- 7. JEWELS ---------- */
+(function(){
+ const box=document.getElementById('jewels');
+ const mk=(n,d,draw)=>{const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 340 260'});el(sv,'rect',{width:340,height:260,rx:12,fill:'#24140c',filter:'url(#bgfelt)'});draw(sv);cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span>`);};
+ mk('MAKARA KUNDAL','kaan ka gol kundal + jhumka',s=>{kundal(s,110,110,3.2);jhumka(el(s,'g',{transform:'translate(250 110) scale(3)'}),0,0);});
+ mk('MALA + HAAR','beads arc + gold crescent',s=>{const g=el(s,'g',{transform:'translate(170 20) scale(1.25)'});beads(g,0,0,110,130,30,150,17,8,['#C8102E','#F5C542','#1E8C82','#FFF6E6']);P(g,D('M-70 4 Q0 80 70 4 L64 24 Q0 104 -64 24Z'),'#E8B530',{st:'#8a5a12',inset:3});gem(g,0,66,11,'#C8102E');});
+ mk('BAJUBAND','baazu par gold band + gem',s=>{const g=el(s,'g',{transform:'rotate(-12 170 130)'});P(g,R(60,95,220,70,35),'#4D7FDB');P(g,R(150,85,44,90,8),'#E8B530',{st:'#8a5a12',inset:3});gem(g,172,130,11,'#C8102E');P(g,D('M172 70 L190 92 L154 92Z'),'#E8B530',{st:false});});
+ mk('KANGAN + PIN JOINT','choodi + kalai ka pin-disc',s=>{P(s,R(30,100,140,64,32),'#B97B4C');P(s,R(170,100,140,64,32),'#B97B4C');for(let i=0;i<4;i++)P(s,R(96+i*16,88,14,88,7),i%2?'#F2C230':'#C8102E',{st:false});pin(s,170,132,26,'#B97B4C');});
+ mk('KAMARBANDH','kamar ki patti + latkan',s=>{P(s,R(30,70,280,52,12),'#B8312F',{st:'#ffd6a0'});trim(s,'M42 74 L298 74',8);trim(s,'M42 118 L298 118',8);for(const x of[90,170,250]){gem(s,x,96,10,'#1E8C82');S(s,`M${x} 120 L${x} 190`,'#E8B530',3);bead(s,x,198,8,'#C8102E');}});
+ mk('NATH + MAANG TIKKA','devi ke liye',s=>{el(s,'circle',{cx:110,cy:130,r:48,fill:'none',stroke:'#E8B530','stroke-width':9,filter:'url(#sh)'});bead(s,128,176,10,'#FFF6E6');gem(s,74,108,9,'#C8102E');const g=el(s,'g',{transform:'translate(250 70)'});S(g,'M0 -40 L0 30','#E8B530',4);P(g,D('M-26 30 Q0 90 26 30 Q0 44 -26 30Z'),'#E8B530',{st:'#8a5a12',inset:3});gem(g,0,50,10,'#C8102E');for(const x of[-14,0,14])bead(g,x,96,6,'#FFF6E6');});
+})();
+
+/* ---------- 8. CLOTH ---------- */
+(function(){
+ const box=document.getElementById('cloth');
+ const mk=(n,d,draw)=>{const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 340 260'});el(sv,'rect',{width:340,height:260,rx:12,fill:'#24140c',filter:'url(#bgfelt)'});draw(sv);cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span>`);};
+ mk('PITAMBAR DHOTI','peela + pleats + laal border',s=>{P(s,D('M60 30 L280 30 L300 230 L180 230 L170 120 L160 230 L40 230Z'),'#E9B92E',{st:'#8a5a12'});for(const x of[150,165,190])S(s,`M${x} 40 L${x+(x-170)*.3} 200`,'#a87a12',2.5,{'stroke-dasharray':'6 5'});trim(s,'M44 222 L160 222',12,'#D9381E','#F7D15C');trim(s,'M182 222 L296 222',12,'#D9381E','#F7D15C');trim(s,'M60 36 L280 36',10,'#D9381E','#F7D15C');});
+ mk('UTTARIYA (SASH)','diagonal dupatta + gold trim',s=>{P(s,R(70,20,200,220,40),'#4D7FDB');P(s,D('M60 20 L130 20 L290 210 L230 240Z'),'#7A1E1E',{st:'#ffd6a0'});trim(s,'M68 26 L238 236',8);trim(s,'M126 22 L286 206',8);});
+ mk('VYAGHRA-CHARM','sher ki khaal (Mahadev)',s=>{P(s,D('M50 40 L290 40 L300 200 L250 230 L210 200 L170 236 L130 200 L90 230 L40 200Z'),'#E39A2B',{st:'#7a4a0c'});for(const [x,y,r] of[[90,90,10],[150,70,-8],[210,100,12],[260,80,-10],[120,150,6],[190,160,-12],[250,160,8]])P(s,D(`M${x-22} ${y} Q${x} ${y-14} ${x+24} ${y+4} Q${x} ${y-4} ${x-22} ${y}Z`),'#2a1808',{st:false,tf:`rotate(${r} ${x} ${y})`});});
+ mk('SAREE + ZARI BORDER','laal saree, gold border, buti',s=>{P(s,R(40,30,260,200,16),'#B8312F',{st:'#ffd6a0'});trim(s,'M48 196 L292 196',16,'#F2C230','#1E8C82');for(const [x,y] of[[90,70],[170,80],[250,70],[130,130],[210,130]])P(s,D(`M${x} ${y-12} Q${x+12} ${y} ${x} ${y+12} Q${x-12} ${y} ${x} ${y-12}Z`),'#F2C230',{st:false});});
+ mk('VALKAL / GERUA','rishi ka gerua + patches',s=>{P(s,R(40,30,260,200,20),'#C8702A');P(s,R(80,70,70,60,6),'#A8561E',{st:'#ffe2b0',tf:'rotate(-6 115 100)'});P(s,R(190,130,80,60,6),'#D98A3A',{st:'#7a3a0c',tf:'rotate(5 230 160)'});});
+ mk('KAVACH (ARMOUR)','gold scales, yoddha / Karna',s=>{P(s,R(40,30,260,200,20),'#6a5a3a');for(let r=0;r<5;r++)for(let c=0;c<7;c++){const x=62+c*38+(r%2)*19,y=52+r*36;P(s,D(`M${x-18} ${y} Q${x} ${y+40} ${x+18} ${y} Z`),r%2?'#E8B530':'#c9962a',{st:false});}});
+})();
+
+/* ---------- 9. RIG ---------- */
+(function(){
+ const sv=document.getElementById('rig');
+ sky(sv,560,920,'#3a2a3a','#8a5a3a');el(sv,'rect',{y:740,width:560,height:180,fill:'#3a2418',filter:'url(#bgfelt)'});S(sv,'M0 740 L560 740','#d9a05a',3,{'stroke-dasharray':'10 8',opacity:.6});
+ const o={skin:'#B97B4C',head:{...CH.raja,eyes:'open',brows:'calm',mouth:'smile',stache:null}};
+ const castG=el(sv,'g',{filter:'url(#cast)',transform:'translate(330 482) scale(.85)'});fig(castG,o);
+ const main=el(sv,'g',{transform:'translate(270 470) scale(.85)',filter:'url(#rim)'});fig(main,o);
+ const lab=[[-150,-262,'1'],[-90,240,'2'],[-112,-150,'3'],[110,120,'4'],[110,-50,'5'],[-120,-210,'6'],[-120,-380,'7'],[110,-470,'8'],[190,-230,'9']];
+ for(const [x,y,t] of lab){el(main,'circle',{cx:x,cy:y,r:16,fill:'#2a6a62',stroke:'#8fd3c7','stroke-width':2});el(main,'text',{x,y:y+6,'text-anchor':'middle','font-family':'Cinzel','font-weight':800,'font-size':17,fill:'#fff',text:t});}
+ finish(sv,560,920);
+ el(sv,'text',{x:20,y:900,'font-family':'JetBrains Mono','font-size':14,fill:'#8fd3c7',text:'● pin-disc joint   ① layer order   ▒ deewar par chhaaya'});
+})();
+
+/* ---------- 10. FX LIBRARY ---------- */
+(function(){
+ const box=document.getElementById('fx');
+ const mk=(n,d,c,draw)=>{const cell=cellIn(box);const sv=el(cell,'svg',{viewBox:'0 0 320 220'});sky(sv,320,220,'#221c34','#6a3a2a');draw(sv);finish(sv,320,220,false);cell.insertAdjacentHTML('beforeend',`<b>${n}</b><span>${d}</span><i>${c}</i>`);};
+ mk('HAZE LAYERS','har layer ke beech dhundh','far 45% · mid 25%',s=>{for(const [y,c,op] of[[150,'#7a5a7a',.5],[170,'#5a3a4a',.8],[195,'#3a2422',1]]){el(s,'path',{d:`M0 ${y} Q80 ${y-30} 160 ${y-10} T320 ${y-20} L320 220 L0 220Z`,fill:c,opacity:op});hazeBand(s,y-30,40,320,'#f0b07a',.35);}});
+ mk('RIM GLOW','character ke kinaare par roshni','dilate 3 · blur 7 · 60%',s=>{el(s,'circle',{cx:200,cy:90,r:80,fill:'#F2C96B',opacity:.5,filter:'url(#glow)'});const g=head(s,160,120,.55,{...CH.krishna});g.setAttribute('filter','url(#rim)');});
+ mk('GOD RAYS','upar se roshni ki dhaar','opacity 15–25% · drift',s=>{for(let i=0;i<5;i++)el(s,'path',{d:`M${100+i*25} 0 L${40+i*60} 220 L${70+i*60} 220 L${112+i*25} 0Z`,fill:'url(#ray)',opacity:.5});});
+ mk('DHOOL KE KAN','tairte dust particles','20–60 px/s · random',s=>{for(let i=0;i<60;i++)el(s,'circle',{cx:(i*53)%320,cy:(i*37)%220,r:.8+(i%4)*.8,fill:'#ffe2a8',opacity:.3+(i%5)*.12});el(s,'circle',{cx:160,cy:110,r:70,fill:'#F2C96B',opacity:.25,filter:'url(#glow)'});});
+ mk('DIYA / AAG GLOW','chhoti roshni + flicker','scale 0.95–1.05 · 0.2 s',s=>{for(const x of[90,230]){el(s,'circle',{cx:x,cy:150,r:50,fill:'#FFB84D',opacity:.6,filter:'url(#glow)'});P(s,D(`M${x-26} 160 Q${x} 184 ${x+26} 160Z`),'#a8561e',{st:false});P(s,D(`M${x} 158 Q${x-10} 138 ${x} 116 Q${x+10} 138 ${x} 158Z`),'#FFD36B',{st:false});}});
+ mk('SHADOW-PLAY','kahani ka silhouette moment','kaala cutout + chamakti deewar',s=>{el(s,'circle',{cx:160,cy:110,r:110,fill:'#F2C96B',opacity:.6,filter:'url(#glow)'});el(s,'circle',{cx:160,cy:110,r:92,fill:'#F6DFA0'});const g=el(s,'g',{transform:'translate(160 150) scale(.3)',filter:'url(#sil)'});fig(g,{skin:'#B97B4C',head:{...CH.raja,eyes:'open',brows:'calm',mouth:'calm'}});});
+ mk('SLOW PUSH-IN','dheere camera aage','100→110% · 6–8 s · ease',s=>{el(s,'rect',{x:40,y:30,width:240,height:160,fill:'none',stroke:'#f1e3c6','stroke-width':3,'stroke-dasharray':'8 6'});el(s,'rect',{x:80,y:56,width:160,height:108,fill:'#F2A23A33',stroke:'#8fd3c7','stroke-width':3});S(s,'M40 30 L80 56 M280 30 L240 56 M40 190 L80 164 M280 190 L240 164','#8fd3c7',2.5);});
+ mk('PARALLAX PAN','layers alag speed','0.05× · 0.2× · 0.5× · 1× · 1.4×',s=>{for(const [y,c,w] of[[40,'#4a3a6a',40],[80,'#6a3a4a',80],[120,'#8a5a3a',130],[160,'#B97B4C',190]]){el(s,'rect',{x:30,y,width:260,height:26,rx:6,fill:c});S(s,`M150 ${y+13} l${w*.6} 0`,'#8fd3c7',3);S(s,`M${150+w*.6-8} ${y+6} l8 7 l-8 7`,'#8fd3c7',3);}});
+ mk('STRING BOB','body upar-neeche, dhaaga feel','±5 px · 2.5 s sine',s=>{S(s,'M160 0 L160 40','#f6e7c8',1.4,{'stroke-dasharray':'2 3'});head(s,160,120,.42,{...CH.krishna});S(s,'M262 70 L262 170','#8fd3c7',3);S(s,'M254 78 L262 70 L270 78 M254 162 L262 170 L270 162','#8fd3c7',3);});
+ mk('BLINK','aankh jhapakna','har 3–5 s · 4 frames',s=>{const g=el(s,'g',{transform:'translate(90 110) scale(1.6)'});eye(g,0,0,'open',false,{});const g2=el(s,'g',{transform:'translate(230 110) scale(1.6)'});eye(g2,0,0,'serene',false,{});S(s,'M140 110 L180 110','#8fd3c7',3);S(s,'M172 102 L180 110 L172 118','#8fd3c7',3);});
+ mk('FADE TRANSITION','scene ke beech kaala fade','12–18 frames · dip to black',s=>{const id='fd'+(UID++);const lg=el(DEFS,'linearGradient',{id});el(lg,'stop',{offset:0,'stop-color':'#000','stop-opacity':0});el(lg,'stop',{offset:.5,'stop-color':'#000','stop-opacity':1});el(lg,'stop',{offset:1,'stop-color':'#000','stop-opacity':0});el(s,'rect',{x:0,y:0,width:320,height:220,fill:`url(#${id})`});});
+ mk('VIGNETTE + GRAIN','kinaare kaale, chamda texture','vig 70% · grain 35%',s=>{el(s,'rect',{width:320,height:220,fill:'url(#vig)'});el(s,'rect',{width:320,height:220,filter:'url(#paper)',opacity:.9});});
+ mk('DEPTH OF FIELD','door ki layer blur = 3D gehrai','far blur 4–8 px · focus 1×',s=>{const f=el(s,'g',{filter:'url(#blur4)',opacity:.7});for(const [x,h] of[[60,120],[150,90],[250,130]])P(f,D(`M${x-30} 170 L${x+30} 170 L${x+30} ${170-h*.5} L${x} ${170-h} L${x-30} ${170-h*.5}Z`),'#6a4a5a',{st:'#c9a0b0'});head(s,160,130,.4,{...CH.krishna});el(s,'text',{x:14,y:24,'font-family':'JetBrains Mono','font-size':13,fill:'#8fd3c7',text:'blur → sharp'});});
+ mk('3D DOLLY (Z-SPACE)','layers Z mein, camera andar jaye','z: -800 / -400 / 0 / +200',s=>{for(const [i,c] of [[0,'#4a3a6a'],[1,'#6a3a4a'],[2,'#8a5a3a'],[3,'#B97B4C']]){const w=60+i*55,h=40+i*36;el(s,'rect',{x:160-w/2+i*12,y:110-h/2+i*6,width:w,height:h,rx:6,fill:c,opacity:.85,stroke:'#f1e3c6','stroke-width':1.5,'stroke-dasharray':'5 4'});}S(s,'M40 190 L120 140','#8fd3c7',3);S(s,'M108 140 L120 140 L114 151','#8fd3c7',3);});
+})();
+
+/* ---------- 11. SHORT 9:16 ---------- */
+(function(){
+ const sv=document.getElementById('short');const W=540,H=960;
+ sky(sv,W,H,'#1c1a4a','#c2552a');
+ el(sv,'circle',{cx:270,cy:420,r:260,fill:'#F2C96B',opacity:.4,filter:'url(#glow)'});
+ for(let i=0;i<5;i++)el(sv,'path',{d:`M${200+i*30} 0 L${80+i*90} ${H} L${120+i*90} ${H} L${215+i*30} 0Z`,fill:'url(#ray)',opacity:.22});
+ const far=el(sv,'g',{opacity:.55,filter:'url(#haze)'});
+ for(const [x,h] of[[60,180],[200,140],[340,220],[480,170]])P(far,D(`M${x-50} 640 L${x+50} 640 L${x+50} ${640-h*.4} L${x+28} ${640-h*.4} L${x+18} ${640-h*.8} L${x} ${640-h} L${x-18} ${640-h*.8} L${x-28} ${640-h*.4} L${x-50} ${640-h*.4}Z`),'#5a3a5a',{st:'#c9a0b0'});
+ hazeBand(sv,560,120,W);
+ P(sv,D('M0 700 Q140 640 270 690 T540 680 L540 960 L0 960Z'),'#4a1e2a');
+ hazeBand(sv,660,80,W,'#f0a070',.2);
+ const g=el(sv,'g',{transform:'translate(270 700) scale(.68)',filter:'url(#rim)'});fig(g,{skin:'#4D7FDB',hs:.78,hy:-390,frontA:-60,frontF:-110,head:{...CH.krishna,eyes:'happy'}});
+ P(sv,D('M0 850 Q270 800 540 850 L540 960 L0 960Z'),'#3B2416');
+ for(const x of[70,470]){el(sv,'circle',{cx:x,cy:862,r:44,fill:'#FFB84D',opacity:.6,filter:'url(#glow)'});P(sv,D(`M${x-24} 870 Q${x} 890 ${x+24} 870Z`),'#a8561e',{st:false});P(sv,D(`M${x} 868 Q${x-9} 850 ${x} 830 Q${x+9} 850 ${x} 868Z`),'#FFD36B',{st:false});}
+ finish(sv,W,H);
+ const hk=el(sv,'g',{'font-family':'Anton','text-anchor':'middle',stroke:'#2a0c05','stroke-width':8,'paint-order':'stroke','stroke-linejoin':'round'});
+ el(hk,'text',{x:270,y:110,'font-size':34,fill:'#fff',text:'BRAHMA JI BHI'});el(hk,'text',{x:270,y:170,'font-size':62,fill:'#F5C542',text:'HAAR GAYE…'});el(hk,'text',{x:270,y:222,'font-size':42,fill:'#ff5a3c',text:'EK BACCHE SE?!'});
+ const bd=el(sv,'g',{transform:'translate(270 262)'});P(bd,R(-92,-26,184,52,10),'#7A1E1E',{st:'#f6c68a'});el(bd,'text',{y:10,'text-anchor':'middle','font-family':'Anton','font-size':26,fill:'#fff',text:'BAL KRISHNA'});
+ const cp=el(sv,'text',{x:270,y:790,'text-anchor':'middle','font-family':'Poppins','font-weight':800,'font-size':36,stroke:'#000','stroke-width':7,'paint-order':'stroke',fill:'#fff'});cp.innerHTML='saare <tspan fill="#F5C542">gwale</tspan> gayab';
+})();
+
+/* ---------- 12. SCENE 16:9 ---------- */
+(function(){
+ const sv=document.getElementById('scene');const W=1560;
+ const fr=el(sv,'svg',{x:0,y:0,width:1560,height:878,viewBox:'0 0 1560 878'});
+ sky(fr,W,878,'#2a2242','#c0703a');
+ el(fr,'circle',{cx:780,cy:300,r:240,fill:'#F2C96B',opacity:.45,filter:'url(#glow)'});
+ for(let i=0;i<6;i++)el(fr,'path',{d:`M${700+i*30} 0 L${420+i*140} 878 L${470+i*140} 878 L${715+i*30} 0Z`,fill:'url(#ray)',opacity:.16});
+ const sun=el(fr,'g',{});for(let i=0;i<18;i++)P(sun,D('M766 196 L780 160 L794 196Z'),i%2?'#F2A23A':'#E07A1F',{tf:`rotate(${i*20} 780 280)`,st:false});P(sun,C(780,280,84),'#E8A02A',{st:'#fff0c8'});P(sun,C(780,280,60),'#F6DFA0',{st:'#b08a3a'});
+ const cloud=(x,y,s,op)=>{const g=el(fr,'g',{transform:`translate(${x} ${y}) scale(${s})`,opacity:op});P(g,D('M0 40 Q-6 4 30 6 Q40 -22 76 -8 Q100 -30 128 -4 Q160 -6 160 30 Q170 40 160 44 L4 44 Q-8 44 0 40Z'),'#e8d2bc',{st:'#9a7a6a'});};
+ cloud(120,110,1.2,.9);cloud(1180,90,1.4,.85);cloud(1340,230,.9,.7);cloud(380,220,.8,.7);
+ const far=el(fr,'g',{opacity:.5,filter:'url(#haze)'});
+ for(const [x,h] of[[90,240],[300,190],[520,280],[1060,260],[1280,200],[1480,280]])P(far,D(`M${x-60} 600 L${x+60} 600 L${x+60} ${600-h*.4} L${x+34} ${600-h*.4} L${x+22} ${600-h*.8} L${x} ${600-h} L${x-22} ${600-h*.8} L${x-34} ${600-h*.4} L${x-60} ${600-h*.4}Z`),'#6a4a5a',{st:'#c9a0b0'});
+ hazeBand(fr,480,160,W);
+ P(fr,D('M0 640 Q400 580 780 620 T1560 600 L1560 878 L0 878Z'),'#5a3a3a');
+ hazeBand(fr,600,90,W,'#d08a5a',.2);
+ const L1=el(fr,'g',{transform:'translate(470 600) scale(.62)',filter:'url(#rim)'});fig(L1,{skin:'#E2B88A',cloth:'#C8702A',sash:'#A8561E',head:{...CH.rishi,eyes:'open',brows:'calm',mouth:'speak',look:'side'},frontA:-70,frontF:-60});
+ const R1=el(fr,'g',{transform:'translate(1090 600) scale(.62)',filter:'url(#rim)'});fig(R1,{skin:'#A86F45',head:{...CH.raja,eyes:'sad'},frontA:-20,frontF:-40});
+ P(fr,D('M0 760 Q600 720 780 740 T1560 730 L1560 878 L0 878Z'),'#2e1e18');
+ for(const x of[200,380,1200,1380]){el(fr,'circle',{cx:x,cy:770,r:46,fill:'#FFB84D',opacity:.55,filter:'url(#glow)'});P(fr,D(`M${x-22} 778 Q${x} 798 ${x+22} 778Z`),'#a8561e',{st:false});P(fr,D(`M${x} 776 Q${x-8} 758 ${x} 740 Q${x+8} 758 ${x} 776Z`),'#FFD36B',{st:false});}
+ const fg=el(fr,'g',{filter:'url(#blur3)',opacity:.9});for(let i=0;i<12;i++){const x=i<6?i*34:W-(i-6)*34;el(fg,'path',{d:`M${x} 878 Q${x+10} 760 ${x+30} 700 Q${x+24} 790 ${x+40} 878Z`,fill:'#24301e'});}
+ finish(fr,W,878);
+ const t=el(fr,'text',{x:W/2,y:840,'text-anchor':'middle','font-family':'Cinzel','font-weight':700,'font-size':40,fill:'#f6ecd6','letter-spacing':2,style:'font-variant:small-caps;paint-order:stroke',stroke:'#120a06','stroke-width':5});
+ t.innerHTML='And the king could not <tspan fill="#F5C542">answer</tspan>.';
+ const tags=[[24,46,'L0 SKY · SUN · BAADAL 0.05×'],[24,560,'L1 DOOR KE MANDIR · haze 50% · 0.2×'],[24,690,'L2 ZAMEEN · 0.5×'],[600,410,'L3 KATHPUTLI · 1.0× · rim glow'],[1110,700,'L4 DIYE · L5 GHAAS blur · 1.4×']];
+ for(const [x,y,s] of tags){const g=el(fr,'g',{});el(g,'rect',{x,y:y-24,width:s.length*10.4+24,height:34,rx:8,fill:'#120a07',opacity:.78,stroke:'#8fd3c7','stroke-width':1.2,'stroke-dasharray':'4 3'});el(g,'text',{x:x+12,y,'font-family':'JetBrains Mono','font-size':16,fill:'#8fd3c7',text:s});}
+ const band=el(sv,'g',{transform:'translate(0 900)'});
+ const items=[['SHOT','4–6 s, ek frame mein 1–2 kathputli'],['CAMERA','slow push-in ya parallax pan, cut kam'],['ROSHNI','peeche se warm, rim glow, god rays'],['HAWA','haze + dhool + diye flicker hamesha'],['GRADE','muted warm, vignette, chamda grain']];
+ items.forEach(([a,b],i)=>{const x=i*312;el(band,'rect',{x:x+4,y:0,width:300,height:130,rx:12,fill:'#0f0d18',stroke:'#8fd3c755','stroke-width':1.5});el(band,'text',{x:x+20,y:40,'font-family':'Cinzel','font-weight':800,'font-size':24,fill:'#8fd3c7',text:a});
+   const words=b.split(' ');let line='',ly=74;for(const w of words){if((line+w).length>27){el(band,'text',{x:x+20,y:ly,'font-family':'Poppins','font-size':17,fill:'#e2e8ef',text:line.trim()});line='';ly+=24;}line+=w+' ';}el(band,'text',{x:x+20,y:ly,'font-family':'Poppins','font-size':17,fill:'#e2e8ef',text:line.trim()});});
+})();
+window.DONE=true;
+</script>
+</body>
+</html>

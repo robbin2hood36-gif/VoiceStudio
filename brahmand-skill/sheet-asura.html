@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Asura</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib.css"></head>
+<body><div class="wrap" id="root"></div>
+<script src="lib.js"></script><script src="kit.js"></script>
+<script>
+const DG='#B8892A';
+const band=(c='#1a1020')=>g=>P(g,D('M-98 -8 Q-104 -96 -70 -106 L-60 -132 L-40 -108 L-20 -140 L0 -110 L20 -140 L40 -108 L60 -132 L70 -106 Q104 -96 98 -8 Q86 -60 0 -72 Q-86 -60 -98 -8Z'),c);
+const darkCrown=(o={})=>g=>kireet2(g,{c:DG,gem:RED,dot:'#3a0a10',...o});
+const stacheA=c=>g=>{for(const s of[-1,1])P(g,D(`M0 44 Q${s*26} 34 ${s*46} 46 Q${s*58} 54 ${s*54} 40 Q${s*62} 62 ${s*40} 58 Q${s*20} 50 0 52Z`),c,{st:false});};
+function wild(g,c='#141018'){P(g,D('M-110 -20 L-150 40 L-120 30 L-160 120 L-110 80 L-120 170 L-70 120 L-50 190 L0 130 L50 190 L70 120 L120 170 L110 80 L160 120 L120 30 L150 40 L110 -20 Q100 -126 0 -130 Q-100 -126 -110 -20Z'),c);}
+function boneRing(g){for(const sx of[-1,1]){el(g,'circle',{cx:sx*98,cy:40,r:16,fill:'none',stroke:'#EFE6D2','stroke-width':7,filter:'url(#sh)'});}}
+const DAITYA={skin:'#6a3a8a',eyes:'glow',brows:'thick',mouth:'sly',tilak:'asura',ear:'kundal',blush:0,back:hairAsuraBack,front:g=>{band()(g);horns(g,'curve');},crown:darkCrown({s:.9,ty:4}),stache:stacheA('#1a1020')};
+const RAKSHAS={skin:'#4a7a3a',eyes:'bulge',brows:'thick',mouth:'tusks',mouthY:64,blush:0,back:g=>wild(g,'#2a1a10'),front:g=>{band('#2a1a10')(g);horns(g,'curve','#d8cdb0');},post:boneRing};
+function tenHeads(g,base){for(let i=4;i>=1;i--)for(const s of[-1,1])head(g,s*(60+i*58),-8-i*16,.62,{...base,neck:false,stache:null,mouth:i%2?'grin':'snarl',eyes:i%2?'angry':'glow',back:hairRajaBack,crown:darkCrown({s:.85})});}
+const DASH_BASE={skin:'#B0703A',eyes:'angry',brows:'thick',mouth:'grin',tilak:'raja',ear:'kundal',blush:0,stache:stacheA('#1c120c'),back:hairRajaBack,crown:darkCrown({})};
+const DASHANAN={...DASH_BASE,pre:g=>tenHeads(g,DASH_BASE)};
+const MAHISH={skin:'#3a3040',eyes:'glow',brows:'thick',browC:'#120a10',mouth:'roar',mouthY:66,blush:0,nath:true,back:hairAsuraBack,front:g=>{horns(g,'buffalo');band('#1a1418')(g);},faceFn:g=>{P(g,E(0,0,100,112),'#3a3040');P(g,E(0,58,52,34),'#5a4a5a',{st:false});el(g,'ellipse',{cx:-16,cy:50,rx:6,ry:9,fill:'#120a10'});el(g,'ellipse',{cx:16,cy:50,rx:6,ry:9,fill:'#120a10'});},nose:false};
+const RAKSHASI={skin:'#4a6a8a',eyes:'slit',brows:'angry',mouth:'sly',tilak:'asura',ear:'jhumka',nath:true,blush:.15,back:g=>wild(g,'#1a0a1a'),front:g=>{band('#1a0a1a')(g);horns(g,'single','#c8b8d8');}};
+const MAYAVI={skin:'#2a4a4a',eyes:'hollow',brows:'angry',mouth:'snarl',blush:0,back:hairAsuraBack,front:g=>{band('#0a1414')(g);horns(g,'spikes');},pre:g=>{for(let i=0;i<7;i++)el(g,'circle',{cx:-120+i*40,cy:-60+(i%3)*50,r:70,fill:'#3a1a4a',opacity:.45,filter:'url(#blur4)'});}};
+function aura(g,c='#b0122a'){el(g,'ellipse',{cx:0,cy:-120,rx:260,ry:420,fill:c,opacity:.35,filter:'url(#glow)'});for(let i=0;i<9;i++)el(g,'circle',{cx:-180+i*45,cy:-380+(i%3)*70,r:60,fill:'#1a0a14',opacity:.28,filter:'url(#blur4)'});}
+function kavach(b){P(b,D('M-240 260 Q-236 160 -70 130 L70 130 Q236 160 240 260Z'),'#3b2a4a',{st:'#c7b2dc'});for(let r=0;r<4;r++)for(let i=-5;i<=5;i++)P(b,D(`M${i*30+(r%2)*15-12} ${150+r*26} q12 22 24 0Z`),DG,{st:false,sh:false});
+  for(const s of[-1,1])P(b,D(`M${s*150} 150 L${s*230} 110 L${s*210} 170 L${s*250} 160 L${s*220} 220Z`),'#2a1a30',{st:'#c7b2dc'});gem(b,0,190,12,RED);}
+const AFIG={skin:'#6a3a8a',wide:1.3,cloth:'#3a1a2a',border:DG,belt:'#2a1a30',sash:'#7a1a2a',beadC:['#EFE6D2','#2a1a10'],head:DAITYA,
+  arms:[{x:-90,y:-250,a1:20,a2:-14,back:true,hold:'khadga',hs:1},{x:90,y:-250,a1:-160,a2:-10,hold:'gada',hs:1}]};
+
+buildSheet({
+ title:'ASURA LOK',
+ designNote:'Gehre rang (baingani, hara, kaala-neela), sing, nukile daant, kaala-sona mukut, kavach. Felt wahi, par silai laal/safed, cut-out zyada nukila.',
+ fxNote:'Laal rim-light, aankh ki glow pulse, dhuen ka aura peeche, neeche se upar ki roshni (under-light), zameen par lambi parchhai, camera thoda neeche se (low angle).',
+ portrait:{title:'CLOSE-UP · DAITYA RAJA',sub:'Asura = same rig, par aankh/munh/sing/mukut ki asura library.',bg:['#1a0612','#7a1a1a'],s:2.15,cy:820,halo:['#5a0a1a','#2a0a14','#3a0a1a','#7a1a2a','#4a0a1a'],glowC:'#ff3b1f',
+  bust:{head:DAITYA,skin:'#6a3a8a',uttariya:false,mala:false,haar:false,chest:b=>{kavach(b);skullMala(b,0,118,120,90,25,155,11,11);},behind:b=>aura(grp(b,'translate(0 100) scale(1.1)'))},
+  calls:[[-112,-150,'L','MUDE SING','haddi rang, 2 piece'],[-30,-120,'L','KAALA-SONA MUKUT','dull gold + laal ratn'],[-75,-100,'L','NUKILE BAAL','kaala felt, kaante'],[-40,-34,'L','MOTI BHAUNH','11px, tedhi'],[-40,2,'L','JALTI AANKH','peela + laal glow'],[-170,175,'L','KANTE KANDHE','kavach ke spikes'],
+   [0,-66,'R','ASURA TILAK','laal V'],[96,34,'R','KUNDAL','dull gold'],[40,48,'R','MOONCHH','2 mudi felt patti'],[16,64,'R','SHAITAANI MUSKAAN','ek daant bahar'],[60,170,'R','MUND-MALA','chhoti khopdi'],[0,190,'R','KAVACH','sone ke scales']]},
+ forms:{title:'6 ASURA TYPES',sub:'Har type = alag silhouette. Door se bhi pehchaan ho.',items:[
+  {n:'DAITYA RAJA',d:'Hiranyakashipu jaisa, raja',draw:headCell(DAITYA,.9,300),bg:['#1a0612','#7a1a3a'],glow:1},
+  {n:'RAKSHAS',d:'jungle ka, bade daant',draw:headCell(RAKSHAS,.95,290),bg:['#0e1a0a','#4a5a1a']},
+  {n:'DASHANAN',d:'10 sir, Lankapati',draw:headCell(DASHANAN,.62,300),bg:['#2a0a0a','#a83a1a'],glow:1},
+  {n:'MAHISHASUR',d:'bhains ke sing, naak ki nath',draw:headCell(MAHISH,.82,300),bg:['#140a10','#5a2a2a']},
+  {n:'RAKSHASI',d:'Putana/Shurpanakha type',draw:headCell(RAKSHASI,.95,290),bg:['#140a1a','#5a3a6a']},
+  {n:'MAYAVI',d:'chhal-kapat, dhuen ka',draw:headCell(MAYAVI,.95,290),bg:['#0a1414','#2a4a3a']}]},
+ sections:[
+  {cols:'1fr 1fr',cards:[
+   {title:'ASURA AANKHEIN',sub:'Insaan = safed aankh. Asura = peeli/laal/khokhli.',ncols:3,vb:[340,240],items:[
+    {n:'KRODH',d:'peeli sclera',draw:eyeCell('angry','thick',{skin:'#6a3a8a'})},{n:'NAAG SLIT',d:'patli putli',draw:eyeCell('slit','angry',{skin:'#4a6a8a'})},{n:'JALTI',d:'glow pulse',draw:eyeCell('glow','thick',{skin:'#3a3040'})},
+    {n:'KHOKHLI',d:'mayavi, laal bindu',draw:eyeCell('hollow','angry',{skin:'#2a4a4a'})},{n:'BAHAR NIKLI',d:'rakshas, laal nasen',draw:eyeCell('bulge','thick',{skin:'#4a7a3a'})},{n:'PASHU',d:'janwar jaisi',draw:eyeCell('beast','angry',{skin:'#B0703A',iris:'#ff7a1f'})}]},
+   {title:'ASURA MUNH',sub:'Daant = alag safed felt; lip-sync me hilte nahi.',ncols:3,vb:[340,240],items:[
+    {n:'GURRAHAT',d:'snarl',draw:mouthCell('snarl',{skin:'#6a3a8a'})},{n:'DAANT BAHAR',d:'tusks',draw:mouthCell('tusks',{skin:'#4a7a3a',dy:-14})},{n:'HANSI',d:'Ravan grin',draw:mouthCell('grin',{skin:'#B0703A'})},
+    {n:'DAHAAD',d:'roar',draw:mouthCell('roar',{skin:'#3a3040'})},{n:'CHAALAAK',d:'sly',draw:mouthCell('sly',{skin:'#4a6a8a'})},{n:'JEEBH',d:'pret/Kali type',draw:mouthCell('tongue',{skin:'#2a4a4a',s:2.4,dy:30})}]}]},
+  {cols:'1fr 1fr',cards:[
+   {title:'SING + MUKUT',sub:'Sing = sir ke peeche layer, mukut aage.',ncols:3,vb:[340,260],items:[
+    {n:'MUDE SING',d:'daitya',draw:fnCell(g=>{P(g,E(0,0,94,100),'#6a3a8a');horns(g,'curve');},.75,170,190)},{n:'BHAINS SING',d:'Mahish',draw:fnCell(g=>{P(g,E(0,0,94,100),'#3a3040');horns(g,'buffalo');},.62,170,200)},
+    {n:'MENDHA SING',d:'gol mude',draw:fnCell(g=>{horns(g,'ram');P(g,E(0,0,94,100),'#7a4a3a');},.75,170,150)},{n:'KAANTE',d:'mayavi',draw:fnCell(g=>{P(g,E(0,0,94,100),'#2a4a4a');horns(g,'spikes');},.75,170,190)},
+    {n:'EK SING',d:'rakshasi',draw:fnCell(g=>{P(g,E(0,0,94,100),'#4a6a8a');horns(g,'single','#c8b8d8');},.75,170,200)},{n:'KAALA MUKUT',d:'dull gold',draw:fnCell(g=>darkCrown({})(g),.8,170,250)}]},
+   {title:'ASURA HATHIYAR',sub:'Bhaari, gehre rang, laal glow.',ncols:3,vb:[340,260],items:[
+    {n:'GADA',d:'bhaari',draw:itemCell('gada',.9,230)},{n:'KHADGA',d:'talwar',draw:itemCell('khadga',1,230)},{n:'DHANUSH',d:'Meghnad',draw:itemCell('dhanush',.65,130)},
+    {n:'PAASH',d:'rassi ka phanda',draw:itemCell('paash',1.6,80)},{n:'TRISHUL',d:'kaala',draw:itemCell('trishul',.5,240)},{n:'MAYA AGNI',d:'jaadu ki aag',draw:itemCell('fire',1.4,200),glow:1}]}]}],
+ vahanas:[
+  {title:'DASHANAN · 10 SIR',sub:'Beech ka sir bolta hai; baaki 9 = 0.62x, alag blink + alag bhaav.',vb:[1060,900],bg:['#2a0a0a','#a83a1a'],draw:s=>{const g=grp(s,'translate(530 560) scale(1.05)');head(g,0,0,1,DASHANAN);return g;},
+   calls:[[530,330,'beech ka mukh (lip-sync)'],[900,420,'bahari sir: chhota + upar'],[600,615,'grin + moonchh'],[170,500,'sir badalte bhaav']],
+   notes:['<b>Sir ki lehar:</b> 9 sir 0.15s ke gap me hilte','<b>Hansi:</b> sab sir ek saath laugh = darr','<b>Parallax:</b> bahari sir 0.8x','<b>Use:</b> Ramayan, Lanka']},
+  {title:'ASURA AURA + PARCHHAI',sub:'Full puppet: dhuen ka aura, laal rim, lambi parchhai.',vb:[1060,900],bg:['#14040a','#5a0a14'],draw:s=>{const g=grp(s,'translate(530 640) scale(.95)');aura(g);el(s,'ellipse',{cx:600,cy:880,rx:360,ry:40,fill:'#000',opacity:.6,filter:'url(#blur4)'});fig2(g,AFIG);return g;},
+   calls:[[530,200,'jalti aankh + mukut'],[760,170,'gada (bhaari swing)'],[360,520,'kaala dhuan aura'],[620,760,'chaudi chhati (1.3x)']],
+   notes:['<b>Aura:</b> dhuen ke gole 4s me upar float','<b>Rim:</b> laal, pichhe se','<b>Under-light:</b> neeche se naarangi','<b>Chaal:</b> bhaari slide, 8px bob, 3s']}],
+ vesh:{title:'VESHBHUSHA',sub:'Kavach, khopdi, kaante: sab felt, par gehre rang.',items:[
+  {n:'KAVACH',d:'sone ke scales',draw:fnCell(g=>kavach(g),.6,170,70)},
+  {n:'MUND-MALA',d:'khopdi ki mala',draw:fnCell(g=>skullMala(g,0,-40,110,80,20,160,9,16),1,170,110)},
+  {n:'KAANTE BAJUBAND',d:'nukile',draw:fnCell(g=>{P(g,R(-34,-60,68,120,28),'#6a3a8a');P(g,R(-38,-14,76,26,6),'#2a1a30',{st:false});for(const x of[-24,0,24])P(g,D(`M${x-8} -14 L${x} -40 L${x+8} -14Z`),'#c7b2dc',{st:false});},1.2)},
+  {n:'KAALI DHOTI',d:'dull gold border',draw:fnCell(g=>{P(g,D('M-66 -52 L66 -52 L88 120 L14 120 L0 40 L-14 120 L-88 120Z'),'#3a1a2a');trim(g,'M-84 112 L-16 112',10,DG,RED);trim(g,'M16 112 L84 112',10,DG,RED);},.9,170,130)},
+  {n:'HADDI KUNDAL',d:'rakshas',draw:fnCell(g=>{for(const sx of[-1,1])el(g,'circle',{cx:sx*50,cy:0,r:30,fill:'none',stroke:'#EFE6D2','stroke-width':12,filter:'url(#sh)'});},1.2)},
+  {n:'DHUAN',d:'aura layer',draw:fnCell(g=>{for(let i=0;i<6;i++)el(g,'circle',{cx:-100+i*40,cy:(i%2)*30,r:50,fill:'#3a1a4a',opacity:.6,filter:'url(#blur4)'});},1)}]},
+ rig:{sub:'Chaudi chhati (1.3x), bhaari haath. Hathiyar wala haath upar se neeche swing.',fig:AFIG,s:.72,ty:520,bg:['#1a0612','#5a0a1a'],
+  notes:['<b>Silhouette:</b> chaude kandhe, sing = pehchaan','<b>Gada swing:</b> -160° → -40°, 6 frame, ease-in','<b>Hansi:</b> sir 4° peeche + kandhe 3px','<b>Glow aankh:</b> 1.5s pulse','<b>String bob:</b> 8px, 3s (bhaari)','<b>Camera:</b> low angle, 105% scale']},
+ scene:{title:'16:9 SCENE · ASURA NAGRI',sub:'Raat, aag, kaala mahal, asur sena ki parchhai. Layer tags = parallax speed.',subtitle:'Hiranyakashipu ne garaj kar kaha: kahan hai tera Vishnu?',
+  tags:[[60,70,'L0 laal sky 0.05x'],[60,120,'L1 kaala mahal 0.2x'],[1760,70,'L2 sena parchhai 0.5x'],[1400,520,'L3 Daitya 1x'],[60,1060,'L4 aag/chingari 1.4x']],
+  draw:(fr,W,H)=>{sky(fr,W,H,'#14040a','#a8301a');el(fr,'circle',{cx:1116,cy:360,r:180,fill:'#ff6a3a',opacity:.5,filter:'url(#glow)'});
+   const m=grp(fr,'translate(1116 820) scale(3.4)',{filter:'url(#sil)'});PROP.mahal(m);temples(fr,[[200,500],[420,380],[1850,460],[2080,360]],880,'#2a0a14');
+   for(const x of[300,520,1700,1950]){const a=grp(fr,`translate(${x} 880) scale(.55)`,{filter:'url(#sil)'});fig2(a,{...AFIG,head:{...RAKSHAS},arms:[{x:-90,y:-250,a1:20,a2:-14,back:true},{x:90,y:-250,a1:-170,a2:0,hold:'trishul',hs:.6}]});}
+   hazeBand(fr,800,240,W,'#ff7a3a',.3);P(fr,D(`M0 980 Q560 940 1116 960 Q1700 940 ${W} 980 L${W} ${H} L0 ${H}Z`),'#2a1410',{st:'#d9a05a'});
+   el(fr,'ellipse',{cx:1180,cy:1000,rx:420,ry:40,fill:'#000',opacity:.6,filter:'url(#blur4)'});
+   const d=grp(fr,'translate(1116 740) scale(.86)',{filter:'url(#rim)'});aura(d);fig2(d,AFIG);
+   PROP.agni(grp(fr,'translate(420 1060) scale(1.2)'));PROP.agni(grp(fr,'translate(1820 1060) scale(1.2)'));
+   for(let i=0;i<60;i++)el(fr,'circle',{cx:(i*173)%W,cy:400+(i*97)%700,r:1.5+(i%3),fill:'#ffb04a',opacity:.7});}}
+});
+</script></body></html>

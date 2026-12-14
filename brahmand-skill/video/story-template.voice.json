@@ -1,0 +1,8 @@
+{"duration": 12,
+ "voices": {
+  "narrator": {"instruct": "male, middle-aged, very low pitch", "seed": 108, "language": "hi", "speed": 0.92}
+ },
+ "lines": [
+  {"at": 0.8, "end": 4.6, "text": "बहुत समय पहले... जब देवता और असुर एक ही ब्रह्मांड में रहते थे।"},
+  {"at": 5.0, "end": 9.0, "text": "तब एक ऐसी घटना हुई, जिसने तीनों लोक हिला दिए।"}
+ ]}

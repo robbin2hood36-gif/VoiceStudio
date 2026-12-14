@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Vishnu</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib.css"></head>
+<body><div class="wrap" id="root"></div>
+<script src="lib.js"></script><script src="kit.js"></script>
+<script>
+const SK='#3F6FCB';
+const VH={skin:SK,eyes:'open',mouth:'smile',tilak:'vaishnav',ear:'kundal',back:g=>hairKrishnaBack(g,'#1d1f3a'),front:g=>hairKrishnaFront(g,'#1d1f3a'),crown:g=>kireet2(g,{gem:RED})};
+const V=(o)=>({...VH,...o});
+function vanamala(b,sc=1){const g=grp(b,`scale(${sc})`);const pts=[];for(let i=0;i<23;i++){const t=i/22,a=(20+140*t)*Math.PI/180;pts.push([150*Math.cos(a),118+150*Math.sin(a)*1.05]);}
+  pts.forEach(([x,y],i)=>{if(i%2)P(g,E(x,y,14,8),'#2f8f5b',{st:false,tf:`rotate(${i*16} ${x} ${y})`,sh:false});else{for(let k=0;k<5;k++)P(g,E(x,y-6,5,9),['#F28FA8','#F5C542','#FFF6E6','#D9381E'][i%4],{st:false,sh:false,tf:`rotate(${k*72} ${x} ${y})`});el(g,'circle',{cx:x,cy:y,r:3.4,fill:G});}});}
+function kaustubh(b,x=0,y=212,r=16){el(b,'circle',{cx:x,cy:y,r:r*2.2,fill:'#ff6a3a',opacity:.45,filter:'url(#blur4)'});gem(b,x,y,r,RED);}
+function srivatsa(b){S(b,'M60 190 q10 -14 20 0 q-10 14 -20 0Z','#F5C542',2.4);}
+const arms4=[{x:-70,y:-250,a1:150,a2:20,back:true,hold:'chakra',hs:.85},{x:70,y:-250,a1:-150,a2:-20,back:true,hold:'shankh',hs:1},
+  {x:-70,y:-250,a1:20,a2:-10,hold:'gada',hs:.8},{x:70,y:-250,a1:-30,a2:-110,mudra:'abhaya'}];
+const VFIG={skin:SK,cloth:'#F2C230',border:RED,sash:false,head:VH,arms:arms4,chest:g=>{beads(g,0,-262,58,70,20,160,13,5,[RED,G,'#FFF6E6']);const v=grp(g,'translate(0 -390) scale(.62)');vanamala(v);kaustubh(v);}};
+
+buildSheet({
+ title:'SHRI VISHNU',
+ designNote:'Neel felt skin, pitambar pila kapda, sone ka kireet, kaustubh mani, vanamala phool-mala. Har piece ek alag felt cut-out, dashed silai, soft grain.',
+ fxNote:'4 bhuja kathputli joints, chakra par rim-glow aur dheemi ghumti roshni, Kshirsagar par haze + god rays, Sheshnag ke phan parallax mein, slow push-in.',
+ portrait:{title:'CLOSE-UP · NARAYAN',sub:'Har hissa alag felt piece. Callouts = asset ke naam, isi naam se file banegi.',bg:['#1a2a5a','#6a3a5a'],s:2.5,cy:760,halo:['#4a8ad9','#2a5ab0','#2E8C9C','#8fd3e8','#cfefff'],glowC:'#8fd3ff',
+  bust:{head:VH,skin:SK,uttariya:'#F2C230',malaC:[RED,G,'#FFF6E6'],haar:false,chest:b=>{vanamala(b);kaustubh(b);srivatsa(b);}},
+  calls:[[0,-140,'L','KIREET MUKUT','sone ka uncha mukut, 3 jewel'],[0,-132,'L','SHIKHAR GEM','laal mani, rim-glow'],[-90,-40,'L','GHUNGHRALE BAAL','neele-kaale felt curls'],[-40,2,'L','KAMAL NAYAN','badi aankh, bhoori putli'],[-96,34,'L','MAKAR KUNDAL','gol sone ka kundal'],[-120,170,'L','PITAMBAR','pila uttariya, laal border'],
+   [0,-66,'R','URDHVA PUNDRA','U tilak + laal rekha'],[40,-30,'R','BHAUNH','patli kaali felt patti'],[0,60,'R','MUSKAAN','gulabi hothon ka 3-shape sync'],[54,36,'R','GAAL KI LALI','blur gulabi blush'],[0,212,'R','KAUSTUBH MANI','chhati par jalta ratn'],[150,160,'R','VANAMALA','tulsi + phool ki lambi mala'],[70,190,'R','SRIVATSA','chhati ka sunehra chinh']]},
+ forms:{title:'6 ROOP / BHAAV',sub:'Ek hi rig, sirf aankh, munh, aur mukut badlo.',items:[
+  {n:'SHAANT NARAYAN',d:'default, kahani sunate hue',draw:headCell(V({eyes:'serene',mouth:'calm'})),bg:['#1a2a5a','#3a4a7a'],glow:1},
+  {n:'DIVYA DRISHTI',d:'chamatkar wala shot',draw:headCell(V({eyes:'divine',mouth:'smile'})),bg:['#2a1a4a','#6a3a5a'],glow:1},
+  {n:'YUDH KRODH',d:'asur se ladai',draw:headCell(V({eyes:'angry',brows:'angry',mouth:'speak'})),bg:['#4a1010','#8a3a1a']},
+  {n:'YOGA-NIDRA',d:'Shesh ke phan ke neeche',draw:headCell(V({eyes:'serene',mouth:'calm',blush:.4}),.95,285,{under:(g)=>{const h=grp(g,'translate(0 60) scale(.62)');JIV.sheshnag(h,{heads:5});}}),bg:['#0e2a3a','#1E6E8C']},
+  {n:'ASHIRWAD',d:'vardan dete hue, has kar',draw:headCell(V({eyes:'happy',mouth:'laugh'})),bg:['#3a2a10','#a86a2a'],glow:1},
+  {n:'NARASIMHA AVATAR',d:'avatar = naya head, same body',draw:(sv,v)=>{const g=grp(sv,`translate(${v[0]/2} 270) scale(.85)`);narasimhaHead(g);return g;},bg:['#4a1010','#b8561e']}]},
+ sections:[
+  {cols:'1.35fr 1fr',cards:[
+   {title:'AANKHEIN + BHAUNH',sub:'Har aankh 4 layer: safed, putli, chamak, kaali lid.',ncols:6,vb:[300,240],items:[
+    {n:'KAMAL',d:'normal',draw:eyeCell('open','calm',{skin:SK})},{n:'DIVYA',d:'glow putli',draw:eyeCell('divine','up',{skin:SK})},{n:'DHYAAN',d:'band, shaant',draw:eyeCell('serene','calm',{skin:SK})},
+    {n:'KRODH',d:'sankri, laal',draw:eyeCell('angry','angry',{skin:SK})},{n:'HASYA',d:'ulta U',draw:eyeCell('happy','up',{skin:SK})},{n:'VISMAY',d:'gol, chhoti putli',draw:eyeCell('surprised','up',{skin:SK})}]},
+   {title:'TILAK + TWACHA',sub:'Skin = 1 base + 2 shade, sab felt gradient.',ncols:4,vb:[300,240],items:[
+    {n:'URDHVA PUNDRA',d:'Vaishnav U',draw:fnCell(g=>{P(g,E(0,0,90,70),SK);tilak(grp(g,'translate(0 70) scale(1.1)'),'vaishnav');},1.1)},
+    {n:'NEEL',c:'#3F6FCB',draw:fnCell(g=>{P(g,C(0,0,70),'#3F6FCB');})},{n:'SHYAM',c:'#2a4a9a',draw:fnCell(g=>{P(g,C(0,0,70),'#2a4a9a');})},{n:'MEGH',c:'#5a8ad9',draw:fnCell(g=>{P(g,C(0,0,70),'#5a8ad9');})}]}]},
+  {cols:'1.35fr 1fr',cards:[
+   {title:'CHATURBHUJ AYUDH',sub:'4 haath = 4 cheez. Haath ki muthi ke andar item, alag layer.',ncols:6,vb:[300,300],items:[
+    {n:'SHANKH',d:'Panchjanya',draw:itemCell('shankh',1.5,220)},{n:'SUDARSHAN',d:'ghoomta glow',draw:itemCell('chakra',1.4,250),glow:1},{n:'GADA',d:'Kaumodaki',draw:itemCell('gada',1,250)},
+    {n:'PADMA',d:'kamal',draw:itemCell('padma',1.6,250)},{n:'ABHAYA',d:'aashirwad mudra',draw:(sv,v)=>{const g=grp(sv,`translate(150 160) scale(1.5)`);const u=grp(g,'');P(u,R(-20,-42,40,52,16),SK);for(let i=0;i<4;i++)P(u,R(-20+i*10.5,-72,9.5,36,4.5),SK,{st:false});P(u,R(16,-34,10,30,5),SK,{st:false,tf:'rotate(-30 20 -20)'});el(u,'circle',{cx:0,cy:-16,r:6,fill:RED});for(let i=0;i<3;i++)P(u,R(-22,14+i*9,44,8,4),i%2?'#F2C230':RED,{st:false});return g;}},
+    {n:'SHARANGA',d:'dhanush',draw:itemCell('dhanush',.75,150)}]},
+   {title:'MUKUT + ABHUSHAN',sub:'Sab sone ke felt + chhote gem buttons.',ncols:4,vb:[300,300],items:[
+    {n:'KIREET',d:'uncha mukut',draw:fnCell(g=>kireet2(g),.9,150,270)},{n:'KUNDAL',d:'makar',draw:fnCell(g=>kundal(g,0,0,1),3.2,150,130)},
+    {n:'KAUSTUBH',d:'chhati ka ratn',draw:fnCell(g=>kaustubh(g,0,0,26),1,150,150),glow:1},{n:'VANAMALA',d:'phool-mala',draw:fnCell(g=>vanamala(g),.9,150,40)}]}]}],
+ vahanas:[
+  {title:'VAHAN · GARUD JI',sub:'Aadha pakshi, aadha manav. Pankh = 2 bade felt piece + 5 alag pankh.',vb:[1060,900],bg:['#3a1a3a','#c86a2a'],draw:s=>{cloudAt(s,180,780,1);cloudAt(s,900,760,.8);const g=grp(s,'translate(530 560) scale(.95)');JIV.garuda(g);return g;},
+   calls:[[530,250,'chonch (beak mouth)'],[700,340,'pankh: 4 rang ki parat'],[560,600,'namaste haath'],[420,820,'laal dhoti, sone ki patti']],
+   notes:['<b>Pankh flap:</b> 2 joint, 8–14° upar-neeche, 1.2s loop','<b>Udaan:</b> poora puppet 6px bob + slow slide','<b>Aankh:</b> sharp beak eyes, bhaunh thick','<b>Saath:</b> Vishnu peeth par, Garud ke kandhe par paon']},
+  {title:'SHESHNAG · ANANT',sub:'7 phan ka canopy, 3 kundli. Har phan alag piece = alag sway.',vb:[1060,900],bg:['#0e1a3a','#1E6E8C'],draw:s=>{PROP.samudra(grp(s,'translate(530 820) scale(2.6 1)'));const g=grp(s,'translate(530 600) scale(1.1)');JIV.sheshnag(g);return g;},
+   calls:[[530,280,'beech ka phan + mani'],[790,340,'7 phan, halki sway'],[600,560,'peela pet (scales)'],[800,800,'3 kundli = baithne ki jagah']],
+   notes:['<b>Phan sway:</b> har phan ±4°, phase alag-alag','<b>Jeebh:</b> laal V, har 3s me ek baar','<b>Glow:</b> beech ki mani par rim-light','<b>Use:</b> Yoga-nidra, Kshirsagar, Krishna janm (Yamuna)']}],
+ vesh:{title:'VESHBHUSHA',sub:'Kapde = felt + border trim + dashed silai.',items:[
+  {n:'PITAMBAR',d:'pili dhoti, laal border',draw:fnCell(g=>{P(g,D('M-66 -52 L66 -52 L88 120 L14 120 L0 40 L-14 120 L-88 120Z'),'#F2C230');trim(g,'M-84 112 L-16 112',10,RED,'#F7D15C');trim(g,'M16 112 L84 112',10,RED,'#F7D15C');P(g,R(-68,-66,136,26,8),'#B8312F',{st:'#ffd6a0'});},.9,170,130)},
+  {n:'UTTARIYA',d:'kandhe ka dupatta',draw:fnCell(g=>{P(g,D('M-120 -60 Q0 -20 120 -60 L130 60 Q0 100 -130 60Z'),'#F2C230');trim(g,'M-128 56 Q0 96 128 56',10,RED,'#F7D15C');},.9)},
+  {n:'BAJUBAND',d:'baahon ka gehna',draw:fnCell(g=>{P(g,R(-30,-50,60,110,26),SK);P(g,R(-34,-10,68,24,8),G,{st:false});gem(g,0,2,8,RED);},1.3)},
+  {n:'KANGAN',d:'laal-sone ki 3 patti',draw:fnCell(g=>{P(g,R(-30,-60,60,120,26),SK);for(let i=0;i<3;i++)P(g,R(-34,-4+i*14,68,12,5),i%2?'#F2C230':RED,{st:false});},1.2)},
+  {n:'KAMARBANDH',d:'laal belt + jewel',draw:fnCell(g=>{P(g,R(-120,-22,240,44,10),'#B8312F',{st:'#ffd6a0'});gem(g,0,0,12,TEAL);gem(g,-70,0,7,G);gem(g,70,0,7,G);},1)},
+  {n:'PAIJANI',d:'paon ki ghungroo',draw:fnCell(g=>{P(g,E(0,30,70,28),SK);beads(g,0,0,64,20,0,180,9,7,['#F5C542']);},1.2)}]},
+ rig:{sub:'4 bhuja: peeche 2 (chakra, shankh) dheeme, aage 2 (gada, abhaya) bolte waqt.',fig:VFIG,s:.78,ty:500,bg:['#1a2a5a','#3a4a7a'],
+  notes:['<b>Layer:</b> peeche ke haath → dhad → sir → aage ke haath','<b>Peeche ke haath:</b> ±6° sirf, warna bheed lagti hai','<b>Chakra:</b> 360° rotate har 6s + glow pulse','<b>Gada haath:</b> 12–20° swing jab bolte hain','<b>Abhaya:</b> 10° tilt, 2s me','<b>String bob:</b> 5px, 2.5s','<b>Blink:</b> har 3–5s, 3 frame','<b>Lip-sync:</b> calm / speak / O']},
+ scene:{title:'16:9 SCENE · KSHIRSAGAR',sub:'Felt samudra + Sheshnag canopy + Garud aakash me. Layer tags = parallax speed.',subtitle:'Narayan Kshirsagar mein Sheshnag par vishram kar rahe the...',
+  tags:[[60,70,'L0 sky 0.05x'],[60,120,'L1 chand+taare 0.2x'],[1800,70,'L2 Garud 0.5x'],[60,1060,'L4 lehrein 1.4x'],[900,380,'L3 Shesh+Vishnu 1x']],
+  draw:(fr,W,H)=>{sky(fr,W,H,'#0a1430','#2a4a7a');PROP.chandra(grp(fr,'translate(1880 240) scale(1.2)'));PROP.taare(grp(fr,'translate(380 200) scale(1.3)'));rays(fr,1116,7,W,H,.12);
+   cloudAt(fr,300,520,1.6,.5);cloudAt(fr,1900,560,1.4,.5);hazeBand(fr,700,240,W,'#8fd3e8',.18);
+   const gr=grp(fr,'translate(1700 330) scale(.42) rotate(-8)',{filter:'url(#rim)'});JIV.garuda(gr);
+   const sh=grp(fr,'translate(1116 820) scale(1.25)',{filter:'url(#rim)'});JIV.sheshnag(sh);
+   const v=grp(fr,'translate(1116 660) scale(.82)',{filter:'url(#rim)'});fig2(v,VFIG);
+   for(let r=0;r<2;r++){const s=grp(fr,`translate(${(r%2)*120} ${1010+r*70}) scale(1 .8)`);for(let i=0;i<14;i++)P(s,D(`M${i*170-40} 120 q85 -90 170 0Z`),['#1E6E8C','#2E8C9C'][r],{st:'#e8fbff'});}
+   }}
+});
+</script></body></html>

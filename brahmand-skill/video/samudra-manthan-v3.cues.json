@@ -1,0 +1,16 @@
+{"duration": 30, "cues": [
+  {"type": "drone", "dip": 27.3},
+  {"type": "shankh", "a": 0.3},
+  {"type": "gong", "a": 0.4},
+  {"type": "ocean"},
+  {"type": "fire", "a": 0, "b": 15.8},
+  {"type": "pulls", "a": 4.8, "b": 18.0},
+  {"type": "hiss", "a": 9.6, "b": 12.8},
+  {"type": "creak", "a": 15.8, "b": 18.3},
+  {"type": "rumble", "a": 18.2, "b": 20.5},
+  {"type": "chimes", "a": 20.9},
+  {"type": "riser", "a": 24.8, "b": 27.3},
+  {"type": "fire", "a": 25.2, "b": 27.3},
+  {"type": "impact", "a": 27.3},
+  {"type": "poison", "a": 27.3, "b": 30}
+]}
