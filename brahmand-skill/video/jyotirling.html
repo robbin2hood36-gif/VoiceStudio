@@ -10,18 +10,6 @@
    -> stambh se Mahadev prakat -> shraap aur aashirvaad -> stambh bana Shivling -> aaj bhi puja.
    Open with #qc appended to the path to see the character test board instead of the film. */
 
-/* character grain ("kirkiri"): rim glow + fine dark/light speckle + coarse leather mottling, clipped to the figure */
-document.getElementById('rim').innerHTML=`<feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feGaussianBlur in="d" stdDeviation="7" result="b"/>
-<feFlood flood-color="#ffd98a" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/>
-<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="21" result="n"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 .07  0 0 0 0 .04  0 0 0 0 .02  -2.4 0 0 0 1.32" result="dk"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .8  2.2 0 0 0 -1.28" result="lt"/>
-<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="m"/>
-<feColorMatrix in="m" type="matrix" values="0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .01  -1.3 0 0 0 .6" result="mt"/>
-<feComposite in="dk" in2="SourceAlpha" operator="in" result="dkI"/><feComposite in="lt" in2="SourceAlpha" operator="in" result="ltI"/><feComposite in="mt" in2="SourceAlpha" operator="in" result="mtI"/>
-<feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/><feMergeNode in="mtI"/><feMergeNode in="dkI"/><feMergeNode in="ltI"/></feMerge>`;
-document.getElementById('rim').setAttribute('color-interpolation-filters','sRGB');
-
 /* ===================== CAST (profile kathputli, identity from the sheets) ===================== */
 const BSK='#E0A050', VSK='#3F6FCB', SSK='#8FB0CC';
 function chandanP(g){S(g,'M28 -90 Q32 -72 37 -68 Q42 -72 46 -90','#F2C96B',4);el(g,'circle',{cx:37,cy:-76,r:3.8,fill:'#D9381E'});}
@@ -34,7 +22,17 @@ const BRAHMA_F={skin:BSK,cloth:'#F1EBDD',border:RED,sash:'#C8102E',beadC:['#6b3a
 const VISHNU_F={skin:VSK,cloth:'#F2C230',border:RED,sash:'#E8B530',beadC:['#F28FA8','#F5C542','#FFF6E6','#2f8f5b'],belt:'#B8312F',
   head:{skin:VSK,hair:'long',hairC:'#1d1f3a',eye:'open',brow:'calm',mouth:'smile',tilak:'v',crown:'kireet',crownO:{c:G,gem:RED}}};
 /* frontal Mahadev from sheet-mahadev (SH / SFIG) */
-const SHIVH={skin:SSK,eyes:'serene',mouth:'calm',tilak:'shaiva',third:true,ear:'rudraksha',blush:.2,back:g=>{jataShivaBack(g);vasukiBack(g);},front:jataShiva,post:g=>{neelkanth(g);vasukiFront(g);},top:gangaStream};
+/* NOW = current film time, so pieces drawn through head() (no t argument) can move */
+let NOW=0;
+/* Vasuki that moves: the hood sways and rises, breathes, and the tongue flicks; the tail end curls */
+function vasukiBackM(g){const t=NOW,b='#2E8C6E';const ex=150+Math.sin(t*1.6)*14,ey=30+Math.sin(t*2.3)*9;
+  el(g,'path',{d:`M70 128 Q${150+Math.sin(t*1.6+.8)*10} ${110+Math.sin(t*2)*6} ${ex} ${ey}`,fill:'none',stroke:b,'stroke-width':22,'stroke-linecap':'round',filter:'url(#felt)'});
+  const br=1+.05*Math.sin(t*3.1);const h=grp(g,`translate(${ex} ${ey-50}) rotate(${10+Math.sin(t*1.6)*12}) scale(${.62*br} .62)`);cobra(h,b);
+  if(Math.sin(t*5.3)>.35){const f=grp(h,'translate(0 -34)');S(f,'M0 0 L0 22 M0 22 l-7 10 M0 22 l7 10','#D9381E',3.2);}}
+function vasukiFrontM(g){const t=NOW,b='#2E8C6E';el(g,'path',{d:'M-74 124 Q0 168 74 124',fill:'none',stroke:b,'stroke-width':22,'stroke-linecap':'round',filter:'url(#felt)'});
+  el(g,'path',{d:'M-74 124 Q0 168 74 124',fill:'none',stroke:'#bff0c9','stroke-width':2,'stroke-dasharray':'6 5'});for(let i=0;i<9;i++){const u=i/8;el(g,'circle',{cx:-66+u*132,cy:122+Math.sin(u*Math.PI)*36,r:2.6,fill:'#F5C542'});}
+  const w=Math.sin(t*2.6)*10;el(g,'path',{d:`M-74 124 Q${-100+w} ${110-w*.4} ${-94+w*1.4} ${86+Math.cos(t*2.6)*5}`,fill:'none',stroke:b,'stroke-width':14,'stroke-linecap':'round',filter:'url(#felt)'});}
+const SHIVH={skin:SSK,eyes:'serene',mouth:'calm',tilak:'shaiva',third:true,ear:'rudraksha',blush:.2,back:g=>{jataShivaBack(g);vasukiBackM(g);},front:jataShiva,post:g=>{neelkanth(g);vasukiFrontM(g);},top:gangaStream};
 const SHIV_F={skin:SSK,lower:'tiger',sash:false,head:SHIVH,arms:[{x:-70,y:-250,a1:10,a2:-6,back:true,hold:'trishul',hs:.62},{x:70,y:-250,a1:-30,a2:-110,mudra:'abhaya'}],
   chest:g=>{beads(g,0,-262,58,80,15,165,15,5.4,['#6b3a1e','#8a4a22']);for(const y of[-200,-186,-172])S(g,`M-40 ${y} Q0 ${y-6} 40 ${y}`,'#F4EEE2',4);}};
 /* devotees for the last scene */
@@ -247,9 +245,9 @@ function brahmastra(g,t){S(g,'M0 40 L0 -230','#8a5a2a',9);P(g,R(-8,-244,16,30,4)
 function bigChakra(g,t){const c=grp(g,'translate(0 -120)');el(c,'circle',{r:130,fill:'#ffd36b',opacity:.5+.15*Math.sin(t*12),filter:'url(#glow)'});const r=grp(c,`rotate(${t*420}) scale(1.5)`);ITEM.chakra(grp(r,'translate(0 66)'));}
 function bolt(p,x0,y0,x1,y1,t,sd,col='#ffe0a0'){let d=`M${x0} ${y0}`;for(let j=1;j<=9;j++){const u=j/9;d+=` L${lerp(x0,x1,u)+(j<9?(rnd(Math.floor(t*14)*13+sd*7+j)-.5)*60:0)} ${lerp(y0,y1,u)+(j<9?(rnd(Math.floor(t*14)*17+sd*5+j+3)-.5)*70:0)}`;}
   S(p,d,'#ff7a2a',12,{opacity:.35,filter:'url(#blur3)'});S(p,d,col,3.4,{opacity:.9});}
-function skyShiv(L,x,y,s,t,mood){const g=grp(L,`translate(${x} ${y+Math.sin(t*1.1)*6}) scale(${s})`,{opacity:.9});
+function skyShiv(L,x,y,s,t,mood,talk){const sp=talk&&Math.sin(t*14)>0;const g=grp(L,`translate(${x} ${y+Math.sin(t*1.1)*6}) scale(${s})`,{opacity:.9});
   el(g,'circle',{r:300,fill:mood==='angry'?'#ff6a3a':'#8fd3ff',opacity:.38,filter:'url(#glow)'});
-  head(grp(g,'',{filter:'url(#rim)'}),0,0,1,mood==='angry'?{...SHIVH,eyes:'angry',brows:'angry',mouth:'sad',top:hh=>{gangaStream(hh);EYEX.fire3(hh,0,-34);}}:{...SHIVH,eyes:'happy',mouth:'smile'});return g;}
+  head(grp(g,'',{filter:'url(#rim)'}),0,0,1,mood==='angry'?{...SHIVH,eyes:'angry',brows:'angry',mouth:sp?'speak':'sad',top:hh=>{gangaStream(hh);EYEX.fire3(hh,0,-34);}}:{...SHIVH,eyes:'happy',mouth:sp?'speak':'smile'});return g;}
 function petals(p,t,n,x0,x1){for(let i=0;i<n;i++){const kk=((t*.16+rnd(i+900))%1);const x=x0+(x1-x0)*rnd(i+901)+Math.sin(t*2+i)*30,y=-40+kk*1160;
   P(p,E(x,y,7,11),['#F28C1B','#F5C542','#F28FA8','#D9381E'][i%4],{st:false,sh:false,tf:`rotate(${t*90+i*40} ${x} ${y})`});}}
 
@@ -400,9 +398,10 @@ SHOTS.push({a:90,b:96,vf:t=>t<92?DUOV:{cx:960,cy:560,w:1000},draw(p,t,lt){
   const u=t-92;const z=lerp(1.0,1.06,ease(u/4));const g=grp(p,`translate(960 540) scale(${z}) translate(-960 -540)`);
   nightSky(g,'#06040c','#1a1020','#3a2418');stars(g,t,60,-400,500);
   stambh(g,960,-900,2000,820,t,{slit:Math.min(1,.6+u*.8),slitY:600,slitH:1260,glow:.4});rays(OVER,SW/2,11,SW,SH,.22);
-  const rise=ease(Math.min(1,u/1.4));const sy=lerp(1110,1000,rise)+Math.sin(t*1.4)*5;
-  el(g,'ellipse',{cx:960,cy:sy-390,rx:430,ry:680,fill:'#bfe6ff',opacity:.5*rise,filter:'url(#glow)'});
-  const sg=grp(g,`translate(960 ${sy}) scale(1.3)`,{opacity:rise,filter:'url(#rim)'});fig2(sg,SHIV_F);
+  const rise=ease(Math.min(1,u/1.4));const sy=lerp(800,700,rise),FS=1.15,fy=sy+297*FS;
+  el(g,'ellipse',{cx:960,cy:sy-300,rx:430,ry:680,fill:'#bfe6ff',opacity:.5*rise,filter:'url(#glow)'});
+  lotusSeat(grp(g,'',{opacity:rise}),960,fy+16,.95,t);
+  const sg=grp(g,`translate(960 ${sy}) scale(${FS})`,{opacity:rise,filter:'url(#rim)'});fig2(sg,SHIV_F);
   emb(p,t,40,'#fff6d0');finish3(p,t,['#8fd3ff',.08]);flash(p,t,92,.7);
   popTitle(p,t,92.2,95.7,'MAHADEV','महादेव','#9fd8ff',250,104);}});
 /* 19 · KRODH: the third eye opens (96–101) */
@@ -415,13 +414,13 @@ SHOTS.push({a:96,b:101,vf:{cx:960,cy:640,w:1000},draw(p,t,lt){const u=t-96;const
   flash(p,t,97.1,.5,'#ff9a5a',.6);finish3(p,t,['#ff3a1a',.14]);}});
 /* 20 · SHRAAP: Brahma bows in shame, the Ketaki withers and falls (101–106) */
 SHOTS.push({a:101,b:106,vf:{cx:960,cy:600,w:1100},draw(p,t,lt){const k=ease(lt/5);const cs={x:lerp(-20,20,k),y:0,z:lerp(1,1.06,k)};const M=bgMed(p,t,cs,{red:.55});
-  skyShiv(lay(p,cs,.15),960,60,1.05,t,'angry');
+  skyShiv(lay(p,cs,.15),960,60,1.05,t,'angry',t>101.2&&t<105.8);
   lotusSeat(M,860,1200,1.5,t);const bw=seg(t,101,102.2);figX(M,BRAHMA_F,860,1172,1.1,1,t,{seed:1,arms4:B4,gesture:'fold',eye:'closed',brow:'up',lean:14*bw,tilt:16*bw});
   const f=seg(t,103.3,105.8);if(t>103.3){const fx=1240+Math.sin(t*2.4)*40,fy=lerp(300,1060,f);ketaki(grp(p,`translate(${fx} ${fy}) rotate(${t*70})`),t,{wilt:seg(t,103.3,105)});}
   const N=lay(p,cs,1.8);reeds(N,1400,1540,t,7);emb(p,t,20,'#ff9a5a');finish3(p,t,['#ff4a1a',.12]);}});
 /* 21 · AASHIRVAAD: Vishnu bows, Mahadev blesses the truth (106–110.5) */
 SHOTS.push({a:106,b:110.5,vf:{cx:960,cy:600,w:1100},draw(p,t,lt){const k=ease(lt/4.5);const cs={x:lerp(20,-20,k),y:0,z:lerp(1,1.06,k)};const M=bgMed(p,t,cs,{moonX:300});
-  const L=lay(p,cs,.15);skyShiv(L,960,60,1.05,t,'calm');
+  const L=lay(p,cs,.15);skyShiv(L,960,60,1.05,t,'calm',t>106.2&&t<110.3);
   for(let i=0;i<6;i++){el(L,'path',{d:`M${912+i*16} 120 L${700+i*70} 1150 L${760+i*70} 1150 L${928+i*16} 120Z`,fill:'url(#ray)',opacity:.22});}
   figX(M,VISHNU_F,960,1172,1.1,1,t,{seed:2,arms4:V4,gesture:'fold',eye:'closed',mouth:'smile',lean:6,tilt:6});
   el(M,'ellipse',{cx:960,cy:760,rx:300,ry:460,fill:'#ffe9a0',opacity:.18+.06*Math.sin(t*3),filter:'url(#glow)'});
@@ -470,6 +469,7 @@ const CAP=[
  [106.3,110.2,['SACH KO MILA ','*AASHIRVAAD'],GD],
  [110.8,113.3,['STAMBH BANA ','*SHIVLING'],GD],[113.4,115.8,['ANANT ','*JYOTI',' KA PRATEEK'],GD],
  [116.4,119.6,['AAJ BHI HOTI HAI ','*SHIVLING',' PUJA'],GD]];
+for(const sh of SHOTS){const d=sh.draw;sh.draw=(p,t,lt)=>{NOW=t;return d(p,t,lt);};}
 if(location.hash==='#qc'){window.renderFrame=QC;window.READY=true;}
 else film({shots:SHOTS,captions:CAP,duration:124,vertical:true});
 </script></body></html>
