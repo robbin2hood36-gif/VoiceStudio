@@ -33,7 +33,8 @@ function vasukiFrontM(g){const t=NOW,b='#2E8C6E';el(g,'path',{d:'M-74 124 Q0 168
   el(g,'path',{d:'M-74 124 Q0 168 74 124',fill:'none',stroke:'#bff0c9','stroke-width':2,'stroke-dasharray':'6 5'});for(let i=0;i<9;i++){const u=i/8;el(g,'circle',{cx:-66+u*132,cy:122+Math.sin(u*Math.PI)*36,r:2.6,fill:'#F5C542'});}
   const w=Math.sin(t*2.6)*10;el(g,'path',{d:`M-74 124 Q${-100+w} ${110-w*.4} ${-94+w*1.4} ${86+Math.cos(t*2.6)*5}`,fill:'none',stroke:b,'stroke-width':14,'stroke-linecap':'round',filter:'url(#felt)'});}
 const SHIVH={skin:SSK,eyes:'serene',mouth:'calm',tilak:'shaiva',third:true,ear:'rudraksha',blush:.2,back:g=>{jataShivaBack(g);vasukiBackM(g);},front:jataShiva,post:g=>{neelkanth(g);vasukiFrontM(g);},top:gangaStream};
-const SHIV_F={skin:SSK,lower:'tiger',sash:false,head:SHIVH,arms:[{x:-70,y:-250,a1:10,a2:-6,back:true,hold:'trishul',hs:.62},{x:70,y:-250,a1:-30,a2:-110,mudra:'abhaya'}],
+/* behind: thighs that run up under the tiger skin, so the legs join the body (fig2's legs start below the zig-zag hem) */
+const SHIV_F={skin:SSK,lower:'tiger',sash:false,head:SHIVH,behind:g=>{P(g,R(-54,40,44,170,20),DK(SSK,.1),{st:false});P(g,R(10,40,44,170,20),SSK,{st:false});},arms:[{x:-70,y:-250,a1:10,a2:-6,back:true,hold:'trishul',hs:.62},{x:70,y:-250,a1:-30,a2:-110,mudra:'abhaya'}],
   chest:g=>{beads(g,0,-262,58,80,15,165,15,5.4,['#6b3a1e','#8a4a22']);for(const y of[-200,-186,-172])S(g,`M-40 ${y} Q0 ${y-6} 40 ${y}`,'#F4EEE2',4);}};
 /* devotees for the last scene */
 const BHAKT={
@@ -400,7 +401,7 @@ SHOTS.push({a:90,b:96,vf:t=>t<92?DUOV:{cx:960,cy:560,w:1000},draw(p,t,lt){
   stambh(g,960,-900,2000,820,t,{slit:Math.min(1,.6+u*.8),slitY:600,slitH:1260,glow:.4});rays(OVER,SW/2,11,SW,SH,.22);
   const rise=ease(Math.min(1,u/1.4));const sy=lerp(800,700,rise),FS=1.15,fy=sy+297*FS;
   el(g,'ellipse',{cx:960,cy:sy-300,rx:430,ry:680,fill:'#bfe6ff',opacity:.5*rise,filter:'url(#glow)'});
-  lotusSeat(grp(g,'',{opacity:rise}),960,fy+16,.95,t);
+  el(g,'ellipse',{cx:960,cy:fy+6,rx:150,ry:26,fill:'#fff6d8',opacity:.6*rise,filter:'url(#glow)'});
   const sg=grp(g,`translate(960 ${sy}) scale(${FS})`,{opacity:rise,filter:'url(#rim)'});fig2(sg,SHIV_F);
   emb(p,t,40,'#fff6d0');finish3(p,t,['#8fd3ff',.08]);flash(p,t,92,.7);
   popTitle(p,t,92.2,95.7,'MAHADEV','महादेव','#9fd8ff',250,104);}});
